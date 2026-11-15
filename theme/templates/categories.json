@@ -1,0 +1,18 @@
+{
+  "title": "Categories",
+  "sections": [
+    {
+      "id": "categories",
+      "type": "category_arches",
+      "props": {
+        "heading": "Categories",
+        "link_label": "",
+        "collections": { "from": "top", "limit": 24 },
+        "shape": "arch",
+        "layout": "grid",
+        "page_list": "yes",
+        "tone": "page"
+      }
+    }
+  ]
+}

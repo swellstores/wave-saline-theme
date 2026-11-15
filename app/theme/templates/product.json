@@ -1,0 +1,96 @@
+{
+  "title": "Product",
+  "sections": [
+    {
+      "id": "showcase",
+      "type": "product_showcase",
+      "props": {
+        "product": "current",
+        "skin_attribute": "Skin type",
+        "panel_attributes": "How to use, Ingredients",
+        "hide_photos": "before, after",
+        "show_quantity": "show",
+        "purchase_default": "one_time",
+        "pairs": { "from": "up_sells", "limit": 3 },
+        "facts": "show",
+        "open_first": "yes",
+        "details": []
+      }
+    },
+    {
+      "id": "key-ingredients",
+      "type": "key_ingredients",
+      "props": {
+        "product": "current",
+        "eyebrow": "What's inside",
+        "heading": "Key ingredients",
+        "attribute": "Key ingredients",
+        "glossary": "ingredients",
+        "concern_attribute": "Concern",
+        "free_from_attribute": "Free from",
+        "tone": "blush"
+      }
+    },
+    {
+      "id": "how-to-use",
+      "type": "how_to_use",
+      "props": {
+        "product": "current",
+        "eyebrow": "The ritual",
+        "match": "How to use, Directions, Application",
+        "steps": [],
+        "tone": "page"
+      }
+    },
+    {
+      "id": "results",
+      "type": "before_after",
+      "props": {
+        "product": "current",
+        "heading": "Before and after",
+        "before_word": "before",
+        "after_word": "after",
+        "pairs": [],
+        "disclaimer": "Individual results vary.",
+        "tone": "page"
+      }
+    },
+    {
+      "id": "routine",
+      "type": "routine_steps",
+      "props": {
+        "eyebrow": "",
+        "heading": "Complete your routine",
+        "mode": "product",
+        "product": "current",
+        "pairs": { "from": "cross_sells", "limit": 4 },
+        "first_products": null,
+        "second_products": null,
+        "total": "show",
+        "tone": "blush"
+      }
+    },
+    {
+      "id": "reviews",
+      "type": "reviews_slot",
+      "props": {
+        "product": "current",
+        "anchor": "reviews",
+        "tone": "white"
+      }
+    },
+    {
+      "id": "related",
+      "type": "product_shelf",
+      "props": {
+        "heading": "You may also like",
+        "link_label": "",
+        "products": { "from": "related", "limit": 8 },
+        "layout": "row",
+        "columns": "4",
+        "only": "all",
+        "tone": "page"
+      }
+    }
+  ]
+}

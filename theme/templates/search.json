@@ -1,0 +1,35 @@
+{
+  "title": "Search",
+  "sections": [
+    {
+      "id": "results",
+      "type": "product_shelf",
+      "props": {
+        "heading": "",
+        "link_label": "",
+        "products": { "from": "search", "limit": 24 },
+        "search_box": "show",
+        "layout": "grid",
+        "columns": "4",
+        "only": "all",
+        "show_sort": "show",
+        "show_count": "show"
+      }
+    },
+    {
+      "id": "popular",
+      "type": "product_shelf",
+      "props": {
+        "eyebrow": "",
+        "heading": "Popular right now",
+        "link_label": "Shop all",
+        "link_href": "/products",
+        "products": { "from": "all", "sort": "best_selling", "limit": 8 },
+        "layout": "row",
+        "columns": "4",
+        "only": "all",
+        "tone": "blush"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "saline",
+  "name": "Saline",
+  "type": "theme",
+  "version": "0.1.0",
+  "description": "A clean yet warm theme for beauty and skincare brands",
+  "full_description": "A theme for beauty and skincare brands: clean and clinical, yet warm. Skin type and concern filters, a skin quiz that leads to matching products, morning and evening routines, key ingredients and an ingredient glossary from your own product data, how to use, before and after, refills with subscribe and save, and a reviews slot.",
+  "preview_src": "assets/preview.png",
+  "preview_mobile_src": "assets/preview-mobile.png",
+  "theme": {
+    "storefront": {
+      "app": "wave"
+    },
+    "listing": {
+      "industries": ["beauty"],
+      "styles": ["refined", "minimal"],
+      "features": ["filters", "quick_add", "subscriptions", "swatches", "bundles", "ingredients", "routines"],
+      "catalog_sizes": ["few", "some"],
+      "best_for": "Skincare, makeup and body care brands with 10 to 300 products",
+      "demo_url": "https://quietwell-demo--u60y3dwc.swell.store/__demo"
+    },
+    "apps": []
+  }
+}

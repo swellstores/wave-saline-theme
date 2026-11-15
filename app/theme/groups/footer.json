@@ -1,0 +1,27 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": [
+    {
+      "id": "newsletter",
+      "type": "email_signup",
+      "props": {
+        "heading": "Skin notes, once a month",
+        "text": "New launches, routine tips and the occasional early offer.",
+        "button_label": "Subscribe",
+        "note": "Unsubscribe at any time."
+      }
+    },
+    {
+      "id": "footer",
+      "type": "footer",
+      "props": {
+        "menu": "footer_menu",
+        "layout": "columns",
+        "brand": "name",
+        "show_payments": "show",
+        "newsletter": "hide"
+      }
+    }
+  ]
+}

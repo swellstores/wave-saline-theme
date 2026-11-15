@@ -1,0 +1,35 @@
+{
+  "title": "Skin quiz",
+  "sections": [
+    {
+      "id": "quiz",
+      "type": "skin_quiz",
+      "props": {
+        "eyebrow": "Skin quiz",
+        "heading": "Let's find your routine",
+        "intro": "Answer a few quick questions and we'll show you the products that match. Skip anything you're unsure about.",
+        "anchor": "skin-quiz",
+        "questions": [
+          { "question": "What's your skin type?", "filter": "skin_type", "answers": "Dry, Oily, Combination, Normal, Sensitive", "choose": "one" },
+          { "question": "What would you like to work on?", "filter": "concern", "answers": "Dryness, Breakouts, Dullness, Fine lines, Redness", "choose": "several" }
+        ],
+        "layout": "page"
+      }
+    },
+    {
+      "id": "best-sellers",
+      "type": "product_shelf",
+      "props": {
+        "eyebrow": "Not sure yet?",
+        "heading": "Start with our best sellers",
+        "link_label": "Shop all",
+        "link_href": "/products",
+        "products": { "from": "all", "sort": "best_selling", "limit": 8 },
+        "layout": "row",
+        "columns": "4",
+        "only": "all",
+        "tone": "blush"
+      }
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "$format": 1,
+  "shelf": {
+    "$label": "Product cards and lists",
+    "$notes": {
+      "shades": "Line on a product card for a product sold in several shades; {count} is filled in",
+      "sale_percent": "Sale badge with the discount; {percent} is filled in",
+      "subscribe_save": "Line on a product card when a subscription costs less; {percent} is filled in",
+      "subscribe": "Line on a product card when the product can also be bought by subscription",
+      "reviews_short": "Review count beside a product card's stars; {count} is filled in",
+      "quick": "Name of the quick filter rows above a product list (screen readers)",
+      "chosen": "Name of the list of chosen filters (screen readers)",
+      "clear": "Link that removes every chosen filter",
+      "shop": "Link on a featured product"
+    },
+    "shades": {
+      "one": "{count} shade",
+      "other": "{count} shades"
+    },
+    "sale_percent": "−{percent}%",
+    "subscribe_save": "Subscribe & save {percent}%",
+    "subscribe": "Also by subscription",
+    "reviews_short": "({count})",
+    "quick": "Quick filters",
+    "chosen": "Chosen filters",
+    "clear": "Clear all",
+    "shop": "Shop now"
+  },
+  "quiz": {
+    "$label": "Skin quiz",
+    "$notes": {
+      "question": "Above each quiz question; {number} and {total} are filled in",
+      "one": "Hint under a question with one answer",
+      "several": "Hint under a question with several answers",
+      "submit": "Button that shows the matching products",
+      "note": "Line beside the button"
+    },
+    "question": "Question {number} of {total}",
+    "one": "Choose one",
+    "several": "Choose any that apply",
+    "submit": "See my matches",
+    "note": "Skip any question you're unsure about."
+  },
+  "routine": {
+    "$label": "Routines",
+    "$notes": {
+      "step": "Number of a routine step; {number} is filled in",
+      "here": "Tag on the product the shopper is looking at, inside its routine",
+      "total": "Label before the routine's total price",
+      "set": "Heading over a routine sold as one set"
+    },
+    "step": "Step {number}",
+    "here": "You're viewing",
+    "total": "Routine total",
+    "set": "Get the full routine"
+  },
+  "ingredients": {
+    "$label": "Ingredients",
+    "$notes": {
+      "index": "Name of the A to Z links on the ingredient glossary (screen readers)",
+      "shop": "Link from an ingredient to the products that have it; {name} is filled in",
+      "about": "Link from a key ingredient to its glossary entry; {name} is filled in",
+      "all": "Link to the whole ingredient glossary",
+      "suits": "Label before the skin types a product suits",
+      "targets": "Label before the concerns a product targets",
+      "free_from": "Label before what a product is free from",
+      "count": "Number of entries in the ingredient glossary; {count} is filled in"
+    },
+    "index": "Ingredients from A to Z",
+    "shop": "Shop products with {name}",
+    "about": "About {name}",
+    "all": "All ingredients",
+    "suits": "Suits",
+    "targets": "Targets",
+    "free_from": "Free from",
+    "count": {
+      "one": "{count} ingredient",
+      "other": "{count} ingredients"
+    }
+  },
+  "results": {
+    "$label": "Before and after",
+    "$notes": {
+      "before": "Label on a before photo",
+      "after": "Label on an after photo"
+    },
+    "before": "Before",
+    "after": "After"
+  },
+  "reviews": {
+    "$label": "Reviews",
+    "$notes": {
+      "title": "Heading of the reviews on a product page",
+      "based_on": "Line under the average rating; {count} is filled in",
+      "out_of": "Words after the average rating"
+    },
+    "title": "Reviews",
+    "based_on": {
+      "one": "Based on {count} review",
+      "other": "Based on {count} reviews"
+    },
+    "out_of": "out of 5"
+  },
+  "usage": {
+    "$label": "How to use",
+    "$notes": {
+      "title": "Heading of a product's how-to-use steps",
+      "step": "Number of a how-to-use step (screen readers); {number} is filled in"
+    },
+    "title": "How to use",
+    "step": "Step {number}"
+  },
+  "details": {
+    "$label": "Product page details",
+    "$notes": {
+      "overview": "First folding panel on a product page: its description",
+      "photos": "Name of a product's photo links (screen readers)",
+      "ships_to": "Shipping line on a product page for several countries; {count} is filled in",
+      "ships_within": "Shipping line on a product page for one country; {country} is filled in"
+    },
+    "overview": "Details",
+    "photos": "Product photos",
+    "ships_to": {
+      "one": "Ships to {count} country",
+      "other": "Ships to {count} countries"
+    },
+    "ships_within": "Ships within {country}"
+  }
+}

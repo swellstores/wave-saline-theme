@@ -1,0 +1,40 @@
+[
+  {
+    "templates": ["home"],
+    "sections": {
+      "hero": {
+        "image": { "$image": "hero" },
+        "spotlight": { "from": "products", "products": ["barrier-serum"] }
+      },
+      "best-sellers": {
+        "products": {
+          "from": "products",
+          "products": ["barrier-serum", "night-retinol", "gentle-gel-cleanser", "cloud-cream", "bright-c-serum", "sheer-spf", "skin-tint", "pore-serum"]
+        }
+      },
+      "routine": {
+        "mode": "two",
+        "first_products": { "from": "all", "limit": 24 },
+        "set": "morning-set"
+      },
+      "ingredients": {
+        "names": "Niacinamide, Vitamin C, Ceramides"
+      },
+      "story": {
+        "image": { "$image": "story" },
+        "link_href": "/pages/about"
+      },
+      "new-arrivals": {
+        "products": { "from": "products", "products": ["skin-tint", "pore-serum", "cleansing-balm", "spf-stick"] }
+      }
+    }
+  },
+  {
+    "templates": ["product"],
+    "sections": {
+      "results": {
+        "disclaimer": "Illustrative demo images."
+      }
+    }
+  }
+]

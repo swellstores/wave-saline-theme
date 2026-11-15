@@ -1,0 +1,2896 @@
+{
+  "format": 1,
+  "theme": "theme-beauty",
+  "store": {
+    "name": "Quietwell",
+    "tagline": "Fewer steps. Better skin days.",
+    "currency": "USD",
+    "locale": "en-US",
+    "email": "care@quietwell.example",
+    "phone": "+1 (503) 555-0148",
+    "address": {
+      "address1": "27 Larch Row, Studio 4",
+      "city": "Portland",
+      "state": "OR",
+      "zip": "97209",
+      "country": "US"
+    },
+    "ship_to": [
+      "US",
+      "CA"
+    ],
+    "voice": "Calm, precise and kind. Plain-spoken science without hype: we say what a formula does, how to use it and what is inside, with the strength where it matters. Short sentences, a little warmth, never pushy. We talk to the reader as \"you\", and about ourselves as \"we\".",
+    "policies": {
+      "refund": "Not right for your skin? Return any Quietwell product, opened or unopened, within 30 days of delivery for a full refund to your original payment method.\n\nEmail care@quietwell.example with your order number and we'll send a prepaid return label within one working day. Refunds are issued within five working days of the return arriving. Sets can be returned whole or in part; gift cards and pre-orders not yet shipped can be cancelled for a full refund.",
+      "shipping": "We ship from Portland, Oregon, within one working day of your order. Standard US shipping takes 3 to 5 working days and is free on orders over $50; below that it costs $5.\n\nWe also ship to Canada for a flat $12, arriving in 5 to 8 working days; duties are included. Subscriptions ship on the schedule you choose, and you can pause or cancel any time from your account. Pre-orders ship as soon as the product arrives in our studio.",
+      "privacy": "We collect only what we need to run your orders and account: your name, contact details, addresses, order history and, if you sign up, your email preferences. Payments are handled by our payment provider; we never see or store full card numbers.\n\nWe use your details to fulfil orders, answer questions and, with your consent, send our newsletter, which you can leave at any time. We never sell your data. To see, correct or delete what we hold, email care@quietwell.example.",
+      "terms": "These terms apply to purchases from Quietwell. Prices are in US dollars and include any discounts shown at checkout. Subscriptions renew on the schedule you choose until you pause or cancel them in your account; we email you before each renewal.\n\nOur products are cosmetics, not medicines. Patch test new products and stop using anything that irritates your skin. Questions about these terms? Email care@quietwell.example."
+    }
+  },
+  "art_direction": "Clean, clinical yet warm skincare photography for a calm, ingredient-led brand. Soft, diffused daylight from one side with gentle shadows. Minimal sets of pale porcelain, warm-white stone, smooth plaster, frosted glass, linen and still water. Palette in words: porcelain white and warm off-white as the base, soft blush and pale sand as secondary surfaces, deep sea-glass teal as the one strong colour (caps, a stone, a shadowed backdrop), pale sea-glass green and muted rose used sparingly, warm greys for shadows. Packaging: frosted glass and matte porcelain-white bottles, jars, tubes and pouches with completely blank surfaces and deep teal or brushed-steel caps. Textures as clean swatches, drops and swirls. 100mm macro or 50mm lens, shallow depth of field, calm, uncluttered composition with generous negative space; keep the subject centred because images are cropped into squares and arches. Real-photo style; when skin appears it is true-to-life, unretouched texture with no face. Avoid: any text, letters, numbers, logos, labels, brand marks or watermarks; recognisable people or faces; harsh flash; neon or saturated colours; clutter; heavy florals; glossy plastic-looking 3D renders.",
+  "attributes": [
+    {
+      "id": "skin_type",
+      "name": "Skin type",
+      "type": "select",
+      "visible": true,
+      "filterable": true,
+      "values": [
+        "Dry",
+        "Oily",
+        "Combination",
+        "Normal",
+        "Sensitive"
+      ]
+    },
+    {
+      "id": "concern",
+      "name": "Concern",
+      "type": "select",
+      "visible": true,
+      "filterable": true,
+      "values": [
+        "Dryness",
+        "Breakouts",
+        "Dullness",
+        "Fine lines",
+        "Redness",
+        "Dark spots"
+      ]
+    },
+    {
+      "id": "key_ingredients",
+      "name": "Key ingredients",
+      "type": "text",
+      "visible": true,
+      "filterable": false,
+      "values": []
+    },
+    {
+      "id": "free_from",
+      "name": "Free from",
+      "type": "select",
+      "visible": true,
+      "filterable": false,
+      "values": [
+        "Fragrance",
+        "Alcohol",
+        "Parabens",
+        "Sulfates",
+        "Essential oils",
+        "Silicones"
+      ]
+    },
+    {
+      "id": "benefit",
+      "name": "Benefit",
+      "type": "select",
+      "visible": true,
+      "filterable": false,
+      "values": [
+        "Hydrating",
+        "Cleansing",
+        "Brightening",
+        "Smoothing",
+        "Calming",
+        "Clarifying",
+        "Moisturising",
+        "Nourishing",
+        "Protecting",
+        "Exfoliating",
+        "Light coverage",
+        "Defining"
+      ]
+    },
+    {
+      "id": "size",
+      "name": "Size",
+      "type": "text",
+      "visible": true,
+      "filterable": false,
+      "values": []
+    },
+    {
+      "id": "routine_step",
+      "name": "Routine step",
+      "type": "select",
+      "visible": true,
+      "filterable": false,
+      "values": [
+        "Cleanse",
+        "Tone",
+        "Exfoliate",
+        "Treat",
+        "Eye",
+        "Moisturise",
+        "Oil",
+        "Protect"
+      ]
+    },
+    {
+      "id": "routine_time",
+      "name": "Routine time",
+      "type": "select",
+      "visible": true,
+      "filterable": false,
+      "values": [
+        "AM",
+        "PM",
+        "Both"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "slug": "cleansers",
+      "name": "Cleansers",
+      "description": "Gentle gels, creams and balms that clean without stripping, for every skin type.",
+      "parent": null,
+      "image": {
+        "alt": "A gel cleanser tube and a cream cleanser pump on wet stone",
+        "prompt": "A label-free frosted gel cleanser tube and a cream cleanser pump bottle standing together on wet porcelain stone with soft water ripples, centred",
+        "size": "1024x1024"
+      }
+    },
+    {
+      "slug": "toners",
+      "name": "Toners & essences",
+      "description": "The step that preps skin to drink in everything after it: hydrating essences, clarifying toners and a gentle exfoliant.",
+      "parent": null,
+      "image": {
+        "alt": "Bottles of toner and essence on pale green stone with cotton pads",
+        "prompt": "Two tall label-free frosted glass bottles of clear toner and essence on a pale sea-glass green stone with a few cotton pads, centred",
+        "size": "1024x1024"
+      }
+    },
+    {
+      "slug": "serums",
+      "name": "Serums & treatments",
+      "description": "Targeted formulas for dryness, redness, breakouts, dullness and fine lines, with the key ingredients up front.",
+      "parent": null,
+      "image": {
+        "alt": "Three serum droppers on stepped stands, one drop falling",
+        "prompt": "Three label-free frosted glass dropper bottles of different heights on stepped porcelain plinths, one clear drop falling, centred",
+        "size": "1024x1024"
+      }
+    },
+    {
+      "slug": "moisturisers",
+      "name": "Moisturisers",
+      "description": "Creams, gel creams and oils that keep skin comfortable from morning to night.",
+      "parent": null,
+      "image": {
+        "alt": "An open jar of whipped moisturiser on blush plaster",
+        "prompt": "An open label-free frosted jar of whipped cream with soft peaks on blush plaster, centred",
+        "size": "1024x1024"
+      }
+    },
+    {
+      "slug": "sun-care",
+      "name": "Sun care",
+      "description": "Mineral SPF that feels like nothing, in sheer, tinted and stick formats.",
+      "parent": null,
+      "image": {
+        "alt": "A white sunscreen tube on sunlit stone with palm-frond shadows",
+        "prompt": "A label-free matte white sunscreen tube on sunlit pale stone with crisp soft shadows from a palm frond out of frame, centred",
+        "size": "1024x1024"
+      }
+    },
+    {
+      "slug": "complexion",
+      "name": "Complexion",
+      "description": "Skincare-first tint, concealer and colour in shades for every tone.",
+      "parent": null,
+      "image": {
+        "alt": "Swatches of skin tint, concealer and rosy balm in a soft arc",
+        "prompt": "Soft swatches of skin tint, concealer and rosy balm arranged in a gentle arc on frosted glass, centred",
+        "size": "1024x1024"
+      }
+    },
+    {
+      "slug": "sets",
+      "name": "Sets & refills",
+      "description": "Complete routines for less, travel sizes to try, and refills that cut packaging.",
+      "parent": null,
+      "image": {
+        "alt": "A skincare set in an open white box with tissue paper",
+        "prompt": "A neat flat lay of a label-free skincare set in an open porcelain-white box with soft tissue paper, centred",
+        "size": "1024x1024"
+      }
+    }
+  ],
+  "products": [
+    {
+      "slug": "gentle-gel-cleanser",
+      "name": "Gentle Gel Cleanser",
+      "description_html": "<p>A soft, low-foam gel that lifts sunscreen, oil and the day without that squeaky, tight feeling. It is balanced to skin's own pH, so it is gentle enough for morning and night.</p><h3>How to use</h3><ol><li>Massage a pea-sized amount over damp skin for about 30 seconds.</li><li>Rinse with lukewarm water and pat dry.</li><li>Use morning and evening, before essence or serum.</li></ol><h3>Ingredients</h3><p>Aqua, Glycerin, Coco-Glucoside, Sodium Lauroyl Methyl Isethionate, Panthenol, Betaine, Allantoin, Sodium Hyaluronate, Citric Acid, Sodium Benzoate, Potassium Sorbate.</p>",
+      "price": 24,
+      "sale_price": null,
+      "categories": [
+        "cleansers"
+      ],
+      "tags": [
+        "bestseller"
+      ],
+      "attributes": {
+        "skin_type": [
+          "Oily",
+          "Combination",
+          "Normal",
+          "Sensitive"
+        ],
+        "concern": [
+          "Breakouts"
+        ],
+        "key_ingredients": [
+          "Glycerin",
+          "Panthenol 1%"
+        ],
+        "free_from": [
+          "Fragrance",
+          "Sulfates",
+          "Parabens"
+        ],
+        "benefit": "Cleansing",
+        "size": "150 ml",
+        "routine_step": "Cleanse",
+        "routine_time": "Both"
+      },
+      "options": [
+        {
+          "name": "Size",
+          "variant": true,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "150 ml",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "300 ml",
+              "price": 14,
+              "color": null
+            }
+          ]
+        }
+      ],
+      "stock": {
+        "tracking": true,
+        "level": 140,
+        "status": "in_stock"
+      },
+      "subscription_plans": [
+        {
+          "name": "Every month",
+          "interval": "monthly",
+          "interval_count": 1,
+          "price": 20.4,
+          "trial_days": 0
+        },
+        {
+          "name": "Every 2 months",
+          "interval": "monthly",
+          "interval_count": 2,
+          "price": 21.6,
+          "trial_days": 0
+        }
+      ],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "morning-set"
+      ],
+      "cross_sells": [
+        {
+          "product": "hydrating-essence",
+          "discount_percent": null
+        },
+        {
+          "product": "barrier-serum",
+          "discount_percent": null
+        },
+        {
+          "product": "cloud-cream",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A label-free frosted squeeze tube of clear gel cleanser lying on wet porcelain stone, a small swirl of translucent gel beside it, fine water droplets on the stone",
+          "alt": "Gentle Gel Cleanser",
+          "size": "1024x1024"
+        },
+        {
+          "prompt": "A fingertip holding a dab of soft translucent gel lather above still water, macro, gentle reflections, no face",
+          "alt": "Gel cleanser lather",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "cream-cleanser",
+      "name": "Soft Cream Cleanser",
+      "description_html": "<p>A milky cream cleanser for dry and sensitive skin. Oat lipids and squalane cushion the skin while it cleans, so faces feel soft, not stripped.</p><h3>How to use</h3><ol><li>Smooth over dry or damp skin with your fingertips.</li><li>Add a little water and massage until milky.</li><li>Rinse, or wipe away with a warm cloth.</li></ol><h3>Ingredients</h3><p>Aqua, Caprylic/Capric Triglyceride, Glycerin, Squalane, Avena Sativa (Oat) Kernel Oil, Glyceryl Stearate, Cetearyl Alcohol, Panthenol, Allantoin, Tocopherol, Xanthan Gum, Phenoxyethanol.</p>",
+      "price": 26,
+      "sale_price": null,
+      "categories": [
+        "cleansers"
+      ],
+      "tags": [],
+      "attributes": {
+        "skin_type": [
+          "Dry",
+          "Sensitive",
+          "Normal"
+        ],
+        "concern": [
+          "Dryness",
+          "Redness"
+        ],
+        "key_ingredients": [
+          "Oat lipids",
+          "Squalane"
+        ],
+        "free_from": [
+          "Fragrance",
+          "Sulfates",
+          "Essential oils"
+        ],
+        "benefit": "Cleansing",
+        "size": "150 ml",
+        "routine_step": "Cleanse",
+        "routine_time": "Both"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 64,
+        "status": "in_stock"
+      },
+      "subscription_plans": [
+        {
+          "name": "Every month",
+          "interval": "monthly",
+          "interval_count": 1,
+          "price": 22.1,
+          "trial_days": 0
+        },
+        {
+          "name": "Every 2 months",
+          "interval": "monthly",
+          "interval_count": 2,
+          "price": 23.4,
+          "trial_days": 0
+        }
+      ],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "evening-set"
+      ],
+      "cross_sells": [
+        {
+          "product": "calm-serum",
+          "discount_percent": null
+        },
+        {
+          "product": "rich-cream",
+          "discount_percent": null
+        },
+        {
+          "product": "hydrating-essence",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A matte porcelain-white pump bottle of cream cleanser with a deep teal cap on a soft blush plaster block, a dollop of milky cream beside it",
+          "alt": "Soft Cream Cleanser",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "cleansing-balm",
+      "name": "Melting Cleansing Balm",
+      "description_html": "<p>A first cleanse that melts from balm to silky oil and dissolves long-wear makeup and SPF in a minute. It rinses clean into a light milk, with no film left behind.</p><h3>How to use</h3><ol><li>Scoop a small amount with the spatula and warm it between dry fingers.</li><li>Massage over dry skin, eyes included, for about a minute.</li><li>Add water to turn it milky, rinse, then follow with your usual cleanser.</li></ol><h3>Ingredients</h3><p>Caprylic/Capric Triglyceride, Squalane, Helianthus Annuus (Sunflower) Seed Oil, Polyglyceryl-4 Oleate, Euphorbia Cerifera (Candelilla) Wax, Tocopherol.</p>",
+      "price": 32,
+      "sale_price": null,
+      "categories": [
+        "cleansers"
+      ],
+      "tags": [
+        "new"
+      ],
+      "attributes": {
+        "skin_type": [
+          "Dry",
+          "Normal",
+          "Combination",
+          "Sensitive"
+        ],
+        "concern": [
+          "Dullness"
+        ],
+        "key_ingredients": [
+          "Squalane",
+          "Sunflower seed oil"
+        ],
+        "free_from": [
+          "Fragrance",
+          "Essential oils"
+        ],
+        "benefit": "Cleansing",
+        "size": "100 ml",
+        "routine_step": "Cleanse",
+        "routine_time": "PM"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 52,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "gentle-gel-cleanser",
+          "discount_percent": null
+        },
+        {
+          "product": "night-retinol",
+          "discount_percent": null
+        },
+        {
+          "product": "rich-cream",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "An open, label-free frosted jar of pale ivory cleansing balm with a small teal spatula resting across the top, on warm-white stone, soft side light",
+          "alt": "Melting Cleansing Balm",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "hydrating-essence",
+      "name": "Daily Hydrating Essence",
+      "description_html": "<p>A watery essence that floods skin with moisture between cleansing and serum. Three weights of hyaluronic acid plump the surface while glycerin helps hold the water there.</p><h3>How to use</h3><ol><li>Shake a few drops into your palms.</li><li>Press gently over face and neck.</li><li>Follow with serum while your skin is still damp.</li></ol><h3>Ingredients</h3><p>Aqua, Glycerin, Propanediol, Sodium Hyaluronate, Hydrolyzed Sodium Hyaluronate, Sodium Acetylated Hyaluronate, Panthenol, Betaine, Allantoin, Sodium PCA, Citric Acid, Phenoxyethanol.</p>",
+      "price": 28,
+      "sale_price": null,
+      "categories": [
+        "toners"
+      ],
+      "tags": [],
+      "attributes": {
+        "skin_type": [
+          "Dry",
+          "Normal",
+          "Sensitive",
+          "Combination"
+        ],
+        "concern": [
+          "Dryness",
+          "Fine lines"
+        ],
+        "key_ingredients": [
+          "Hyaluronic acid 1%",
+          "Glycerin"
+        ],
+        "free_from": [
+          "Fragrance",
+          "Alcohol"
+        ],
+        "benefit": "Hydrating",
+        "size": "120 ml",
+        "routine_step": "Tone",
+        "routine_time": "Both"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 90,
+        "status": "in_stock"
+      },
+      "subscription_plans": [
+        {
+          "name": "Every month",
+          "interval": "monthly",
+          "interval_count": 1,
+          "price": 23.8,
+          "trial_days": 0
+        },
+        {
+          "name": "Every 2 months",
+          "interval": "monthly",
+          "interval_count": 2,
+          "price": 25.2,
+          "trial_days": 0
+        }
+      ],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "gentle-gel-cleanser",
+          "discount_percent": null
+        },
+        {
+          "product": "barrier-serum",
+          "discount_percent": null
+        },
+        {
+          "product": "cloud-cream",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A tall label-free frosted glass bottle of clear essence on a pale sea-glass green stone, small water droplets around it, soft daylight",
+          "alt": "Daily Hydrating Essence",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "clarifying-toner",
+      "name": "Clarifying Toner",
+      "description_html": "<p>A gentle salicylic acid toner that clears pores and calms breakouts without the sting. Zinc PCA helps keep shine in check through the day.</p><h3>How to use</h3><ol><li>Sweep over clean skin with a cotton pad in the evening.</li><li>Start every other night, then use nightly if your skin is happy.</li><li>Wear SPF the next morning.</li></ol><h3>Ingredients</h3><p>Aqua, Propanediol, Glycerin, Salicylic Acid, Zinc PCA, Allantoin, Sodium Hydroxide, Phenoxyethanol.</p>",
+      "price": 27,
+      "sale_price": null,
+      "categories": [
+        "toners"
+      ],
+      "tags": [],
+      "attributes": {
+        "skin_type": [
+          "Oily",
+          "Combination"
+        ],
+        "concern": [
+          "Breakouts",
+          "Dullness"
+        ],
+        "key_ingredients": [
+          "Salicylic acid 2%",
+          "Zinc PCA"
+        ],
+        "free_from": [
+          "Fragrance",
+          "Alcohol",
+          "Essential oils"
+        ],
+        "benefit": "Clarifying",
+        "size": "150 ml",
+        "routine_step": "Tone",
+        "routine_time": "PM"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 76,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "gentle-gel-cleanser",
+          "discount_percent": null
+        },
+        {
+          "product": "pore-serum",
+          "discount_percent": null
+        },
+        {
+          "product": "gel-cream",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A clear label-free glass bottle of pale toner beside a small stack of round cotton pads on a porcelain tray, cool soft light",
+          "alt": "Clarifying Toner",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "glow-exfoliant",
+      "name": "Gentle Glow Exfoliant",
+      "description_html": "<p>A once-or-twice-a-week lactic acid treatment for dull, uneven skin. It smooths and brightens overnight, buffered with glycerin so sensitive skin can join in.</p><h3>How to use</h3><ol><li>Apply a thin layer to clean, dry skin in the evening.</li><li>Leave it on, and skip other acids and retinol that night.</li><li>Use up to twice a week, and wear SPF every day.</li></ol><h3>Ingredients</h3><p>Aqua, Lactic Acid, Glycerin, Sodium Lactate, Panthenol, Allantoin, Hydroxyethylcellulose, Sodium Hydroxide, Phenoxyethanol.</p>",
+      "price": 34,
+      "sale_price": 27,
+      "categories": [
+        "toners"
+      ],
+      "tags": [],
+      "attributes": {
+        "skin_type": [
+          "Normal",
+          "Combination",
+          "Oily"
+        ],
+        "concern": [
+          "Dullness",
+          "Dark spots"
+        ],
+        "key_ingredients": [
+          "Lactic acid 8%",
+          "Glycerin"
+        ],
+        "free_from": [
+          "Fragrance",
+          "Essential oils"
+        ],
+        "benefit": "Exfoliating",
+        "size": "100 ml",
+        "routine_step": "Exfoliate",
+        "routine_time": "PM"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 38,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "cream-cleanser",
+          "discount_percent": null
+        },
+        {
+          "product": "rich-cream",
+          "discount_percent": null
+        },
+        {
+          "product": "sheer-spf",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A label-free frosted glass pump bottle of milky exfoliating lotion on a smooth blush stone, a few glossy drops on the surface",
+          "alt": "Gentle Glow Exfoliant",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "barrier-serum",
+      "name": "Barrier Repair Serum",
+      "description_html": "<p>Our best-loved serum for skin that feels tight, red or reactive. Niacinamide, ceramides and panthenol work together to calm, hydrate and rebuild the skin barrier, morning and night.</p><h3>How to use</h3><ol><li>Smooth two or three drops over clean, damp skin.</li><li>Press in gently until absorbed.</li><li>Follow with moisturiser, and SPF in the morning.</li></ol><h3>Ingredients</h3><p>Aqua, Niacinamide, Glycerin, Panthenol, Propanediol, Ceramide NP, Ceramide AP, Ceramide EOP, Phytosphingosine, Cholesterol, Sodium Hyaluronate, Carbomer, Xanthan Gum, Sodium Lauroyl Lactylate, Phenoxyethanol.</p>",
+      "price": 38,
+      "sale_price": null,
+      "categories": [
+        "serums"
+      ],
+      "tags": [
+        "bestseller"
+      ],
+      "attributes": {
+        "skin_type": [
+          "Dry",
+          "Sensitive",
+          "Normal",
+          "Combination"
+        ],
+        "concern": [
+          "Dryness",
+          "Redness"
+        ],
+        "key_ingredients": [
+          "Niacinamide 5%",
+          "Ceramides",
+          "Panthenol 2%"
+        ],
+        "free_from": [
+          "Fragrance",
+          "Alcohol",
+          "Parabens"
+        ],
+        "benefit": "Calming",
+        "size": "30 ml",
+        "routine_step": "Treat",
+        "routine_time": "Both"
+      },
+      "options": [
+        {
+          "name": "Size",
+          "variant": true,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "30 ml",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "50 ml",
+              "price": 16,
+              "color": null
+            }
+          ]
+        }
+      ],
+      "stock": {
+        "tracking": true,
+        "level": 120,
+        "status": "in_stock"
+      },
+      "subscription_plans": [
+        {
+          "name": "Every month",
+          "interval": "monthly",
+          "interval_count": 1,
+          "price": 32.3,
+          "trial_days": 0
+        },
+        {
+          "name": "Every 2 months",
+          "interval": "monthly",
+          "interval_count": 2,
+          "price": 34.2,
+          "trial_days": 0
+        }
+      ],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "evening-set"
+      ],
+      "cross_sells": [
+        {
+          "product": "gentle-gel-cleanser",
+          "discount_percent": null
+        },
+        {
+          "product": "cloud-cream",
+          "discount_percent": null
+        },
+        {
+          "product": "sheer-spf",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A label-free frosted glass dropper bottle of clear serum with a deep teal dropper cap on a porcelain plinth, a single clear drop resting on the stone",
+          "alt": "Barrier Repair Serum",
+          "size": "1024x1024"
+        },
+        {
+          "prompt": "Macro of a clear, slightly viscous serum swatch on frosted glass with soft caustic light patterns",
+          "alt": "Barrier Repair Serum texture",
+          "size": "1024x1024"
+        },
+        {
+          "prompt": "Macro photograph of cheek skin texture with visible redness and small dry flakes, natural daylight, no makeup, no face visible, true-to-life skin",
+          "alt": "Before: day 1",
+          "size": "1024x1024"
+        },
+        {
+          "prompt": "Macro photograph of the same area of cheek skin, calmer and more even in tone, smooth and comfortable, natural daylight, no makeup, no face visible, true-to-life skin",
+          "alt": "After: 8 weeks of daily use",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "bright-c-serum",
+      "name": "Bright C Serum",
+      "description_html": "<p>A fresh vitamin C serum for dull skin and dark spots: 15% L-ascorbic acid with ferulic acid and vitamin E, in an airless pump that keeps it potent to the last drop.</p><h3>How to use</h3><ol><li>Apply two pumps to clean, dry skin in the morning.</li><li>Let it settle for a minute before moisturiser.</li><li>Finish with SPF, and store the bottle away from heat.</li></ol><h3>Ingredients</h3><p>Aqua, Ascorbic Acid, Propanediol, Glycerin, Tocopherol, Ferulic Acid, Sodium Hyaluronate, Panthenol, Hydroxyethylcellulose, Sodium Hydroxide, Phenoxyethanol.</p>",
+      "price": 42,
+      "sale_price": 36,
+      "categories": [
+        "serums"
+      ],
+      "tags": [],
+      "attributes": {
+        "skin_type": [
+          "Normal",
+          "Combination",
+          "Oily"
+        ],
+        "concern": [
+          "Dullness",
+          "Dark spots"
+        ],
+        "key_ingredients": [
+          "Vitamin C 15%",
+          "Ferulic acid 0.5%",
+          "Vitamin E"
+        ],
+        "free_from": [
+          "Fragrance",
+          "Alcohol"
+        ],
+        "benefit": "Brightening",
+        "size": "30 ml",
+        "routine_step": "Treat",
+        "routine_time": "AM"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 44,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "morning-set"
+      ],
+      "cross_sells": [
+        {
+          "product": "gentle-gel-cleanser",
+          "discount_percent": null
+        },
+        {
+          "product": "cloud-cream",
+          "discount_percent": null
+        },
+        {
+          "product": "sheer-spf",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A label-free amber-tinted frosted glass airless pump bottle on pale stone, a halved citrus slice softly out of focus behind it, morning light",
+          "alt": "Bright C Serum",
+          "size": "1024x1024"
+        },
+        {
+          "prompt": "A pale golden serum drop spreading on frosted glass, macro, warm morning light",
+          "alt": "Bright C Serum texture",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "night-retinol",
+      "name": "Night Renewal Retinol",
+      "description_html": "<p>An encapsulated 0.3% retinol for smoother texture and softer fine lines, with squalane and bisabolol to keep the process comfortable. A gentle place to start.</p><h3>How to use</h3><ol><li>Apply a pea-sized amount to dry skin at night, two or three times a week.</li><li>Build up to nightly as your skin adjusts.</li><li>Moisturise afterwards, and wear SPF every morning.</li></ol><h3>Ingredients</h3><p>Aqua, Squalane, Glycerin, Caprylic/Capric Triglyceride, Retinol, Bisabolol, Ceramide NP, Tocopherol, Polysorbate 20, Carbomer, Phenoxyethanol.</p>",
+      "price": 46,
+      "sale_price": null,
+      "categories": [
+        "serums"
+      ],
+      "tags": [
+        "bestseller"
+      ],
+      "attributes": {
+        "skin_type": [
+          "Normal",
+          "Combination",
+          "Oily",
+          "Dry"
+        ],
+        "concern": [
+          "Fine lines",
+          "Dark spots"
+        ],
+        "key_ingredients": [
+          "Retinol 0.3%",
+          "Squalane",
+          "Bisabolol"
+        ],
+        "free_from": [
+          "Fragrance",
+          "Essential oils"
+        ],
+        "benefit": "Smoothing",
+        "size": "30 ml",
+        "routine_step": "Treat",
+        "routine_time": "PM"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 70,
+        "status": "in_stock"
+      },
+      "subscription_plans": [
+        {
+          "name": "Every month",
+          "interval": "monthly",
+          "interval_count": 1,
+          "price": 39.1,
+          "trial_days": 0
+        },
+        {
+          "name": "Every 2 months",
+          "interval": "monthly",
+          "interval_count": 2,
+          "price": 41.4,
+          "trial_days": 0
+        }
+      ],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "evening-set"
+      ],
+      "cross_sells": [
+        {
+          "product": "cream-cleanser",
+          "discount_percent": null
+        },
+        {
+          "product": "rich-cream",
+          "discount_percent": null
+        },
+        {
+          "product": "sheer-spf",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A label-free frosted glass bottle with a deep teal dropper cap on dusky blush stone in soft evening light, calm night mood",
+          "alt": "Night Renewal Retinol",
+          "size": "1024x1024"
+        },
+        {
+          "prompt": "A bedside tray in warm evening light with a frosted dropper bottle, a folded linen towel and a small ceramic cup, no people",
+          "alt": "Night Renewal Retinol at bedtime",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "calm-serum",
+      "name": "Calming Centella Serum",
+      "description_html": "<p>A light gel serum for flushed, easily irritated skin. Centella and panthenol soothe on contact; use it alone or under your usual serum.</p><h3>How to use</h3><ol><li>Pat two pumps onto clean skin whenever it feels hot or tight.</li><li>Layer under moisturiser, morning and night.</li><li>Keep it in the fridge for an extra-cool feel.</li></ol><h3>Ingredients</h3><p>Aqua, Centella Asiatica Extract, Glycerin, Panthenol, Madecassoside, Allantoin, Sodium Hyaluronate, Carbomer, Sodium Hydroxide, Phenoxyethanol.</p>",
+      "price": 36,
+      "sale_price": null,
+      "categories": [
+        "serums"
+      ],
+      "tags": [],
+      "attributes": {
+        "skin_type": [
+          "Sensitive",
+          "Dry",
+          "Normal"
+        ],
+        "concern": [
+          "Redness"
+        ],
+        "key_ingredients": [
+          "Centella asiatica",
+          "Panthenol 3%"
+        ],
+        "free_from": [
+          "Fragrance",
+          "Alcohol",
+          "Essential oils"
+        ],
+        "benefit": "Calming",
+        "size": "30 ml",
+        "routine_step": "Treat",
+        "routine_time": "Both"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 58,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "cream-cleanser",
+          "discount_percent": null
+        },
+        {
+          "product": "rich-cream",
+          "discount_percent": null
+        },
+        {
+          "product": "sheer-spf",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A label-free frosted pump bottle of pale green-tinted gel serum among fresh round centella leaves on porcelain, soft daylight",
+          "alt": "Calming Centella Serum",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "pore-serum",
+      "name": "Clear Pore Serum",
+      "description_html": "<p>Ten percent niacinamide with zinc PCA for visible pores, shine and breakouts. Water-light and quick to sink in, so it layers under anything.</p><h3>How to use</h3><ol><li>Apply two or three drops to clean skin, morning and evening.</li><li>Focus on the T-zone if that is where shine shows.</li><li>Follow with a light moisturiser.</li></ol><h3>Ingredients</h3><p>Aqua, Niacinamide, Zinc PCA, Glycerin, Propanediol, Sodium Hyaluronate, Panthenol, Xanthan Gum, Phenoxyethanol.</p>",
+      "price": 34,
+      "sale_price": null,
+      "categories": [
+        "serums"
+      ],
+      "tags": [
+        "new"
+      ],
+      "attributes": {
+        "skin_type": [
+          "Oily",
+          "Combination"
+        ],
+        "concern": [
+          "Breakouts",
+          "Dullness"
+        ],
+        "key_ingredients": [
+          "Niacinamide 10%",
+          "Zinc PCA 1%"
+        ],
+        "free_from": [
+          "Fragrance",
+          "Alcohol",
+          "Silicones"
+        ],
+        "benefit": "Clarifying",
+        "size": "30 ml",
+        "routine_step": "Treat",
+        "routine_time": "Both"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 85,
+        "status": "in_stock"
+      },
+      "subscription_plans": [
+        {
+          "name": "Every month",
+          "interval": "monthly",
+          "interval_count": 1,
+          "price": 28.9,
+          "trial_days": 0
+        },
+        {
+          "name": "Every 2 months",
+          "interval": "monthly",
+          "interval_count": 2,
+          "price": 30.6,
+          "trial_days": 0
+        }
+      ],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "clarifying-toner",
+          "discount_percent": null
+        },
+        {
+          "product": "gel-cream",
+          "discount_percent": null
+        },
+        {
+          "product": "sheer-spf",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A label-free clear glass dropper bottle of water-clear serum on a cool sea-glass green stone, minimal composition",
+          "alt": "Clear Pore Serum",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "eye-cream",
+      "name": "Bright Eyes Cream",
+      "description_html": "<p>A cooling eye cream with caffeine and peptides for morning puffiness and fine lines. The steel tip feels like a cold spoon on tired mornings.</p><h3>How to use</h3><ol><li>Dab a rice-grain amount along the orbital bone with the tip.</li><li>Pat it in with your ring finger; don't drag.</li><li>Use morning and night, before moisturiser.</li></ol><h3>Ingredients</h3><p>Aqua, Glycerin, Caffeine, Squalane, Palmitoyl Tripeptide-1, Palmitoyl Tetrapeptide-7, Sodium Hyaluronate, Panthenol, Cetearyl Olivate, Sorbitan Olivate, Phenoxyethanol.</p>",
+      "price": 38,
+      "sale_price": null,
+      "categories": [
+        "serums"
+      ],
+      "tags": [],
+      "attributes": {
+        "skin_type": [
+          "Dry",
+          "Oily",
+          "Combination",
+          "Normal",
+          "Sensitive"
+        ],
+        "concern": [
+          "Fine lines",
+          "Dark spots"
+        ],
+        "key_ingredients": [
+          "Caffeine 3%",
+          "Peptides"
+        ],
+        "free_from": [
+          "Fragrance",
+          "Essential oils"
+        ],
+        "benefit": "Smoothing",
+        "size": "15 ml",
+        "routine_step": "Eye",
+        "routine_time": "Both"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 47,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "barrier-serum",
+          "discount_percent": null
+        },
+        {
+          "product": "cloud-cream",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A small label-free frosted tube with a brushed-steel applicator tip on porcelain beside a few melting ice cubes, soft daylight",
+          "alt": "Bright Eyes Cream",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "cloud-cream",
+      "name": "Daily Cloud Cream",
+      "description_html": "<p>A whipped, weightless moisturiser that sinks in fast and keeps skin comfortable all day. Hyaluronic acid and ceramides give steady hydration under makeup or SPF.</p><h3>How to use</h3><ol><li>Warm a small scoop between your fingertips.</li><li>Smooth over face and neck after serum.</li><li>Use morning and evening.</li></ol><h3>Ingredients</h3><p>Aqua, Glycerin, Squalane, Caprylic/Capric Triglyceride, Cetearyl Olivate, Sorbitan Olivate, Ceramide NP, Sodium Hyaluronate, Panthenol, Tocopherol, Xanthan Gum, Phenoxyethanol.</p>",
+      "price": 34,
+      "sale_price": null,
+      "categories": [
+        "moisturisers"
+      ],
+      "tags": [
+        "bestseller"
+      ],
+      "attributes": {
+        "skin_type": [
+          "Normal",
+          "Combination",
+          "Dry"
+        ],
+        "concern": [
+          "Dryness"
+        ],
+        "key_ingredients": [
+          "Hyaluronic acid",
+          "Ceramides"
+        ],
+        "free_from": [
+          "Fragrance",
+          "Silicones"
+        ],
+        "benefit": "Moisturising",
+        "size": "50 ml",
+        "routine_step": "Moisturise",
+        "routine_time": "Both"
+      },
+      "options": [
+        {
+          "name": "Size",
+          "variant": true,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "50 ml",
+              "price": 0,
+              "color": null
+            },
+            {
+              "name": "100 ml",
+              "price": 18,
+              "color": null
+            }
+          ]
+        }
+      ],
+      "stock": {
+        "tracking": true,
+        "level": 110,
+        "status": "in_stock"
+      },
+      "subscription_plans": [
+        {
+          "name": "Every month",
+          "interval": "monthly",
+          "interval_count": 1,
+          "price": 28.9,
+          "trial_days": 0
+        },
+        {
+          "name": "Every 2 months",
+          "interval": "monthly",
+          "interval_count": 2,
+          "price": 30.6,
+          "trial_days": 0
+        }
+      ],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [
+        "cream-refill"
+      ],
+      "cross_sells": [
+        {
+          "product": "gentle-gel-cleanser",
+          "discount_percent": null
+        },
+        {
+          "product": "barrier-serum",
+          "discount_percent": null
+        },
+        {
+          "product": "sheer-spf",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "An open label-free frosted glass jar of whipped white cream with soft peaks, its lid resting beside it, on a pale blush stone",
+          "alt": "Daily Cloud Cream",
+          "size": "1024x1024"
+        },
+        {
+          "prompt": "Close-up of a whipped cream texture swirl on frosted glass, soft diffused light",
+          "alt": "Daily Cloud Cream texture",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "rich-cream",
+      "name": "Rich Barrier Cream",
+      "description_html": "<p>A cushiony cream for very dry and sensitised skin. Ceramides and shea butter seal in moisture through cold months and long flights.</p><h3>How to use</h3><ol><li>Apply a generous layer as the last step at night.</li><li>Use it in the morning too on very dry days.</li><li>Pat a little extra onto dry patches.</li></ol><h3>Ingredients</h3><p>Aqua, Butyrospermum Parkii (Shea) Butter, Glycerin, Squalane, Cetearyl Alcohol, Ceramide NP, Ceramide AP, Cholesterol, Phytosphingosine, Panthenol, Allantoin, Tocopherol, Phenoxyethanol.</p>",
+      "price": 39,
+      "sale_price": null,
+      "categories": [
+        "moisturisers"
+      ],
+      "tags": [],
+      "attributes": {
+        "skin_type": [
+          "Dry",
+          "Sensitive"
+        ],
+        "concern": [
+          "Dryness",
+          "Redness"
+        ],
+        "key_ingredients": [
+          "Ceramides",
+          "Shea butter"
+        ],
+        "free_from": [
+          "Fragrance",
+          "Essential oils"
+        ],
+        "benefit": "Nourishing",
+        "size": "50 ml",
+        "routine_step": "Moisturise",
+        "routine_time": "PM"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 62,
+        "status": "in_stock"
+      },
+      "subscription_plans": [
+        {
+          "name": "Every month",
+          "interval": "monthly",
+          "interval_count": 1,
+          "price": 33.15,
+          "trial_days": 0
+        },
+        {
+          "name": "Every 2 months",
+          "interval": "monthly",
+          "interval_count": 2,
+          "price": 35.1,
+          "trial_days": 0
+        }
+      ],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "cream-cleanser",
+          "discount_percent": null
+        },
+        {
+          "product": "calm-serum",
+          "discount_percent": null
+        },
+        {
+          "product": "night-retinol",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A heavy label-free porcelain-white jar of rich cream with its lid off on dusky blush stone, a thick cream swatch beside it",
+          "alt": "Rich Barrier Cream",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "gel-cream",
+      "name": "Oil-Free Gel Cream",
+      "description_html": "<p>A bouncy, oil-free gel cream for oily and breakout-prone skin. It hydrates without shine and sits invisibly under SPF.</p><h3>How to use</h3><ol><li>Smooth a thin layer over your face after serum.</li><li>Use morning and evening.</li><li>Add a second layer on dry areas only.</li></ol><h3>Ingredients</h3><p>Aqua, Glycerin, Propanediol, Niacinamide, Sodium Hyaluronate, Betaine, Allantoin, Carbomer, Sodium Hydroxide, Phenoxyethanol.</p>",
+      "price": 32,
+      "sale_price": null,
+      "categories": [
+        "moisturisers"
+      ],
+      "tags": [],
+      "attributes": {
+        "skin_type": [
+          "Oily",
+          "Combination"
+        ],
+        "concern": [
+          "Breakouts"
+        ],
+        "key_ingredients": [
+          "Niacinamide 4%",
+          "Glycerin"
+        ],
+        "free_from": [
+          "Fragrance",
+          "Silicones",
+          "Alcohol"
+        ],
+        "benefit": "Moisturising",
+        "size": "50 ml",
+        "routine_step": "Moisturise",
+        "routine_time": "Both"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 66,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "clarifying-toner",
+          "discount_percent": null
+        },
+        {
+          "product": "pore-serum",
+          "discount_percent": null
+        },
+        {
+          "product": "sheer-spf",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A label-free frosted glass jar of translucent pale sea-glass gel cream on wet stone with water droplets",
+          "alt": "Oil-Free Gel Cream",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "overnight-oil",
+      "name": "Overnight Face Oil",
+      "description_html": "<p>A silky blend of squalane and rosehip oil that seals everything in overnight. Wake up to soft, rested-looking skin.</p><h3>How to use</h3><ol><li>Warm two or three drops between your palms.</li><li>Press over your face as the last step at night.</li><li>Mix a drop into moisturiser on dry days.</li></ol><h3>Ingredients</h3><p>Squalane, Rosa Canina (Rosehip) Fruit Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Tocopherol, Bisabolol.</p>",
+      "price": 39,
+      "sale_price": null,
+      "categories": [
+        "moisturisers"
+      ],
+      "tags": [],
+      "attributes": {
+        "skin_type": [
+          "Dry",
+          "Normal"
+        ],
+        "concern": [
+          "Dryness",
+          "Fine lines"
+        ],
+        "key_ingredients": [
+          "Squalane",
+          "Rosehip oil"
+        ],
+        "free_from": [
+          "Fragrance",
+          "Essential oils",
+          "Silicones"
+        ],
+        "benefit": "Nourishing",
+        "size": "30 ml",
+        "routine_step": "Oil",
+        "routine_time": "PM"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 0,
+        "status": "out_of_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "night-retinol",
+          "discount_percent": null
+        },
+        {
+          "product": "rich-cream",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A label-free amber-tinted frosted glass dropper bottle of golden oil with a single oil drop on porcelain, warm evening light",
+          "alt": "Overnight Face Oil",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "sheer-spf",
+      "name": "Sheer Shield SPF 50",
+      "description_html": "<p>A broad-spectrum mineral SPF 50 that disappears into every skin tone, with no white cast and no greasy finish. The last step every morning.</p><h3>How to use</h3><ol><li>Apply two finger-lengths as the last step of your morning routine.</li><li>Wait a minute before makeup.</li><li>Reapply every two hours outdoors and after swimming.</li></ol><h3>Ingredients</h3><p>Zinc Oxide, Aqua, Caprylic/Capric Triglyceride, Glycerin, Squalane, Polyhydroxystearic Acid, Niacinamide, Tocopherol, Sodium Hyaluronate, Phenoxyethanol.</p>",
+      "price": 28,
+      "sale_price": null,
+      "categories": [
+        "sun-care"
+      ],
+      "tags": [],
+      "attributes": {
+        "skin_type": [
+          "Dry",
+          "Oily",
+          "Combination",
+          "Normal",
+          "Sensitive"
+        ],
+        "concern": [
+          "Dark spots"
+        ],
+        "key_ingredients": [
+          "Zinc oxide 18%",
+          "Niacinamide"
+        ],
+        "free_from": [
+          "Fragrance",
+          "Alcohol"
+        ],
+        "benefit": "Protecting",
+        "size": "50 ml",
+        "routine_step": "Protect",
+        "routine_time": "AM"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 130,
+        "status": "in_stock"
+      },
+      "subscription_plans": [
+        {
+          "name": "Every month",
+          "interval": "monthly",
+          "interval_count": 1,
+          "price": 23.8,
+          "trial_days": 0
+        },
+        {
+          "name": "Every 2 months",
+          "interval": "monthly",
+          "interval_count": 2,
+          "price": 25.2,
+          "trial_days": 0
+        }
+      ],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "gentle-gel-cleanser",
+          "discount_percent": null
+        },
+        {
+          "product": "bright-c-serum",
+          "discount_percent": null
+        },
+        {
+          "product": "cloud-cream",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A slim label-free matte porcelain-white tube of sunscreen with a deep teal cap lying on pale sand-coloured stone in bright morning sun, crisp soft shadows",
+          "alt": "Sheer Shield SPF 50",
+          "size": "1024x1024"
+        },
+        {
+          "prompt": "A canvas tote, a label-free sunscreen tube and a pair of sunglasses on a sunlit stone bench by a calm sea, no people",
+          "alt": "Sheer Shield SPF 50 on a beach day",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "tinted-spf",
+      "name": "Tinted Mineral SPF 30",
+      "description_html": "<p>A sheer tint with mineral SPF 30 that evens out skin in one step. Four flexible shades adapt to your tone.</p><h3>How to use</h3><ol><li>Shake well and apply as your last morning step.</li><li>Blend outwards with your fingertips.</li><li>Reapply through the day.</li></ol><h3>Ingredients</h3><p>Zinc Oxide, Aqua, Caprylic/Capric Triglyceride, Glycerin, Squalane, Iron Oxides (CI 77491, CI 77492, CI 77499), Tocopherol, Phenoxyethanol.</p>",
+      "price": 32,
+      "sale_price": null,
+      "categories": [
+        "sun-care"
+      ],
+      "tags": [],
+      "attributes": {
+        "skin_type": [
+          "Dry",
+          "Oily",
+          "Combination",
+          "Normal",
+          "Sensitive"
+        ],
+        "concern": [
+          "Dark spots"
+        ],
+        "key_ingredients": [
+          "Zinc oxide 15%"
+        ],
+        "free_from": [
+          "Fragrance"
+        ],
+        "benefit": "Protecting",
+        "size": "40 ml",
+        "routine_step": "Protect",
+        "routine_time": "AM"
+      },
+      "options": [
+        {
+          "name": "Shade",
+          "variant": true,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "Light",
+              "price": 0,
+              "color": "#efd5c0"
+            },
+            {
+              "name": "Medium",
+              "price": 0,
+              "color": "#d4a888"
+            },
+            {
+              "name": "Tan",
+              "price": 0,
+              "color": "#b07e5c"
+            },
+            {
+              "name": "Deep",
+              "price": 0,
+              "color": "#7a4f36"
+            }
+          ]
+        }
+      ],
+      "stock": {
+        "tracking": true,
+        "level": 54,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "gentle-gel-cleanser",
+          "discount_percent": null
+        },
+        {
+          "product": "cloud-cream",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A label-free matte squeeze tube of tinted sunscreen beside four soft swatches of skin-tone tint from light to deep on porcelain",
+          "alt": "Tinted Mineral SPF 30",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "spf-stick",
+      "name": "SPF Stick 50",
+      "description_html": "<p>A clear-finish, glide-on mineral SPF 50 stick for reapplying over makeup and on the go. Arriving next month: pre-order now and yours ships first.</p><h3>How to use</h3><ol><li>Glide over face, ears and the back of the neck.</li><li>Reapply every two hours outdoors.</li><li>Pat in lightly over makeup.</li></ol><h3>Ingredients</h3><p>Zinc Oxide, Caprylic/Capric Triglyceride, Euphorbia Cerifera (Candelilla) Wax, Squalane, Tocopherol.</p>",
+      "price": 24,
+      "sale_price": null,
+      "categories": [
+        "sun-care"
+      ],
+      "tags": [
+        "new"
+      ],
+      "attributes": {
+        "skin_type": [
+          "Dry",
+          "Oily",
+          "Combination",
+          "Normal",
+          "Sensitive"
+        ],
+        "concern": [
+          "Dark spots"
+        ],
+        "key_ingredients": [
+          "Zinc oxide 20%"
+        ],
+        "free_from": [
+          "Fragrance"
+        ],
+        "benefit": "Protecting",
+        "size": "15 g"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 0,
+        "status": "preorder"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "sheer-spf",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A slim label-free matte white twist-up stick with a deep teal cap standing on sunlit pale stone, soft crisp shadows",
+          "alt": "SPF Stick 50",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "skin-tint",
+      "name": "Weightless Skin Tint",
+      "description_html": "<p>A breathable, skin-like tint with a soft, natural finish. Twelve shades, buildable from bare to light coverage, with hyaluronic acid to keep skin comfortable.</p><h3>How to use</h3><ol><li>Dot over cheeks, forehead and chin.</li><li>Blend with your fingers or a damp sponge.</li><li>Build a second layer where you want more coverage.</li></ol><h3>Ingredients</h3><p>Aqua, Glycerin, Caprylic/Capric Triglyceride, Squalane, Iron Oxides (CI 77491, CI 77492, CI 77499), Titanium Dioxide (CI 77891), Sodium Hyaluronate, Tocopherol, Phenoxyethanol.</p>",
+      "price": 32,
+      "sale_price": null,
+      "categories": [
+        "complexion"
+      ],
+      "tags": [
+        "new"
+      ],
+      "attributes": {
+        "skin_type": [
+          "Dry",
+          "Oily",
+          "Combination",
+          "Normal",
+          "Sensitive"
+        ],
+        "concern": [
+          "Dullness"
+        ],
+        "key_ingredients": [
+          "Hyaluronic acid",
+          "Squalane"
+        ],
+        "free_from": [
+          "Fragrance",
+          "Silicones"
+        ],
+        "benefit": "Light coverage",
+        "size": "30 ml"
+      },
+      "options": [
+        {
+          "name": "Shade",
+          "variant": true,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "01 Fair",
+              "price": 0,
+              "color": "#f4ddca"
+            },
+            {
+              "name": "02 Light",
+              "price": 0,
+              "color": "#ecd0b8"
+            },
+            {
+              "name": "03 Light neutral",
+              "price": 0,
+              "color": "#e3c2a6"
+            },
+            {
+              "name": "04 Light warm",
+              "price": 0,
+              "color": "#dcb592"
+            },
+            {
+              "name": "05 Medium cool",
+              "price": 0,
+              "color": "#cfa585"
+            },
+            {
+              "name": "06 Medium",
+              "price": 0,
+              "color": "#c39470"
+            },
+            {
+              "name": "07 Medium warm",
+              "price": 0,
+              "color": "#b6835f"
+            },
+            {
+              "name": "08 Tan",
+              "price": 0,
+              "color": "#a27050"
+            },
+            {
+              "name": "09 Tan warm",
+              "price": 0,
+              "color": "#8e5f42"
+            },
+            {
+              "name": "10 Deep",
+              "price": 0,
+              "color": "#764b33"
+            },
+            {
+              "name": "11 Deep warm",
+              "price": 0,
+              "color": "#613c28"
+            },
+            {
+              "name": "12 Rich",
+              "price": 0,
+              "color": "#4a2d1f"
+            }
+          ]
+        }
+      ],
+      "stock": {
+        "tracking": true,
+        "level": 75,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "A label-free frosted glass bottle of skin tint with a deep teal cap on porcelain, beside it a soft gradient of round tint swatches from fair to deep",
+          "alt": "Weightless Skin Tint",
+          "size": "1024x1024"
+        },
+        {
+          "prompt": "Twelve round skin-tint swatches arranged in a gentle arc on frosted glass, from fair to rich deep tones, soft daylight",
+          "alt": "Weightless Skin Tint in twelve shades",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "concealer",
+      "name": "Soft Focus Concealer",
+      "description_html": "<p>A creamy, crease-resistant concealer that covers redness and shadows without looking heavy. It blurs on contact and stays put all day.</p><h3>How to use</h3><ol><li>Tap a little where you need it.</li><li>Blend the edges with a fingertip or brush.</li><li>Layer a second time for more coverage.</li></ol><h3>Ingredients</h3><p>Aqua, Caprylic/Capric Triglyceride, Glycerin, Squalane, Kaolin, Iron Oxides (CI 77491, CI 77492, CI 77499), Titanium Dioxide (CI 77891), Tocopherol, Phenoxyethanol.</p>",
+      "price": 26,
+      "sale_price": null,
+      "categories": [
+        "complexion"
+      ],
+      "tags": [],
+      "attributes": {
+        "skin_type": [
+          "Dry",
+          "Oily",
+          "Combination",
+          "Normal",
+          "Sensitive"
+        ],
+        "concern": [
+          "Redness",
+          "Dark spots"
+        ],
+        "key_ingredients": [
+          "Squalane"
+        ],
+        "free_from": [
+          "Fragrance"
+        ],
+        "benefit": "Light coverage",
+        "size": "6 ml"
+      },
+      "options": [
+        {
+          "name": "Shade",
+          "variant": true,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "C1",
+              "price": 0,
+              "color": "#f2d9c6"
+            },
+            {
+              "name": "C2",
+              "price": 0,
+              "color": "#e8c9ae"
+            },
+            {
+              "name": "C3",
+              "price": 0,
+              "color": "#dcb796"
+            },
+            {
+              "name": "C4",
+              "price": 0,
+              "color": "#cfa585"
+            },
+            {
+              "name": "C5",
+              "price": 0,
+              "color": "#c09170"
+            },
+            {
+              "name": "C6",
+              "price": 0,
+              "color": "#ad7d5b"
+            },
+            {
+              "name": "C7",
+              "price": 0,
+              "color": "#986a4a"
+            },
+            {
+              "name": "C8",
+              "price": 0,
+              "color": "#80563b"
+            },
+            {
+              "name": "C9",
+              "price": 0,
+              "color": "#6a452f"
+            },
+            {
+              "name": "C10",
+              "price": 0,
+              "color": "#523424"
+            }
+          ]
+        }
+      ],
+      "stock": {
+        "tracking": true,
+        "level": 68,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "A slim label-free frosted wand concealer tube on porcelain with three soft concealer swatches in warm neutral tones",
+          "alt": "Soft Focus Concealer",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "lip-cheek",
+      "name": "Lip & Cheek Balm",
+      "description_html": "<p>A sheer, balmy colour for lips and cheeks. Buildable and softly dewy, made with squalane and shea butter so it never dries.</p><h3>How to use</h3><ol><li>Tap onto cheeks with your fingertips and blend upwards.</li><li>Swipe onto lips straight from the pot.</li><li>Layer for a deeper flush.</li></ol><h3>Ingredients</h3><p>Ricinus Communis (Castor) Seed Oil, Squalane, Butyrospermum Parkii (Shea) Butter, Euphorbia Cerifera (Candelilla) Wax, Iron Oxides (CI 77491), Red 7 Lake (CI 15850), Tocopherol.</p>",
+      "price": 22,
+      "sale_price": null,
+      "categories": [
+        "complexion"
+      ],
+      "tags": [],
+      "attributes": {
+        "skin_type": [
+          "Dry",
+          "Oily",
+          "Combination",
+          "Normal",
+          "Sensitive"
+        ],
+        "key_ingredients": [
+          "Squalane",
+          "Shea butter"
+        ],
+        "free_from": [
+          "Fragrance"
+        ],
+        "benefit": "Defining",
+        "size": "8 g"
+      },
+      "options": [
+        {
+          "name": "Shade",
+          "variant": true,
+          "required": true,
+          "input_type": "select",
+          "values": [
+            {
+              "name": "Petal",
+              "price": 0,
+              "color": "#d99a9a"
+            },
+            {
+              "name": "Rose",
+              "price": 0,
+              "color": "#c06f78"
+            },
+            {
+              "name": "Coral",
+              "price": 0,
+              "color": "#e08a6e"
+            },
+            {
+              "name": "Berry",
+              "price": 0,
+              "color": "#8f3d4f"
+            },
+            {
+              "name": "Terracotta",
+              "price": 0,
+              "color": "#b5654a"
+            },
+            {
+              "name": "Bare",
+              "price": 0,
+              "color": "#c99a86"
+            }
+          ]
+        }
+      ],
+      "stock": {
+        "tracking": true,
+        "level": 80,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "Six small round label-free pots of sheer balm in soft petal, rose, coral, berry, terracotta and nude tones on blush stone, lids set beside them",
+          "alt": "Lip & Cheek Balm",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "brow-gel",
+      "name": "Clear Brow Gel",
+      "description_html": "<p>A clear, flexible gel that sets brows in place all day, with no stiffness or flakes.</p><h3>How to use</h3><ol><li>Brush through brows in upward strokes.</li><li>Shape with the spoolie and leave to set.</li><li>Add a second coat for stubborn hairs.</li></ol><h3>Ingredients</h3><p>Aqua, Glycerin, Hydroxyethylcellulose, Panthenol, Phenoxyethanol.</p>",
+      "price": 18,
+      "sale_price": null,
+      "categories": [
+        "complexion"
+      ],
+      "tags": [],
+      "attributes": {
+        "skin_type": [
+          "Dry",
+          "Oily",
+          "Combination",
+          "Normal",
+          "Sensitive"
+        ],
+        "key_ingredients": [
+          "Panthenol"
+        ],
+        "free_from": [
+          "Fragrance"
+        ],
+        "benefit": "Defining",
+        "size": "5 ml"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 95,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "A slim clear label-free tube of brow gel with its spoolie wand lying beside it on porcelain, soft daylight",
+          "alt": "Clear Brow Gel",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "morning-set",
+      "name": "The Morning Set",
+      "description_html": "<p>Our four morning steps in one box: cleanse, brighten, moisturise and protect. Everything you need for bright, comfortable skin that is ready for the day, for less than buying them separately.</p><h3>How to use</h3><ol><li>Cleanse with the Gentle Gel Cleanser.</li><li>Apply two pumps of Bright C Serum.</li><li>Smooth on Daily Cloud Cream, then finish with Sheer Shield SPF 50.</li></ol><h3>Ingredients</h3><p>See each product's page for its full ingredient list.</p>",
+      "price": 99,
+      "sale_price": null,
+      "categories": [
+        "sets"
+      ],
+      "tags": [],
+      "attributes": {
+        "skin_type": [
+          "Normal",
+          "Combination",
+          "Oily"
+        ],
+        "concern": [
+          "Dullness",
+          "Dark spots"
+        ],
+        "benefit": "Brightening",
+        "size": "4 full sizes"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 30,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [
+        {
+          "product": "gentle-gel-cleanser",
+          "quantity": 1
+        },
+        {
+          "product": "bright-c-serum",
+          "quantity": 1
+        },
+        {
+          "product": "cloud-cream",
+          "quantity": 1
+        },
+        {
+          "product": "sheer-spf",
+          "quantity": 1
+        }
+      ],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "hydrating-essence",
+          "discount_percent": null
+        },
+        {
+          "product": "eye-cream",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A flat lay of a label-free gel cleanser tube, a frosted pump bottle, a frosted cream jar and a white sunscreen tube arranged on blush plaster with a soft streak of morning light",
+          "alt": "The Morning Set",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "evening-set",
+      "name": "The Evening Set",
+      "description_html": "<p>Four evening steps for calm, renewed skin: a soft cleanse, retinol, barrier repair and a rich cream to seal it all in.</p><h3>How to use</h3><ol><li>Cleanse with the Soft Cream Cleanser.</li><li>Apply Night Renewal Retinol two or three nights a week, and Barrier Repair Serum on the others.</li><li>Finish with Rich Barrier Cream.</li></ol><h3>Ingredients</h3><p>See each product's page for its full ingredient list.</p>",
+      "price": 112,
+      "sale_price": null,
+      "categories": [
+        "sets"
+      ],
+      "tags": [],
+      "attributes": {
+        "skin_type": [
+          "Dry",
+          "Normal",
+          "Sensitive"
+        ],
+        "concern": [
+          "Fine lines",
+          "Dryness"
+        ],
+        "benefit": "Smoothing",
+        "size": "4 full sizes"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 24,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [
+        {
+          "product": "cream-cleanser",
+          "quantity": 1
+        },
+        {
+          "product": "night-retinol",
+          "quantity": 1
+        },
+        {
+          "product": "barrier-serum",
+          "quantity": 1
+        },
+        {
+          "product": "rich-cream",
+          "quantity": 1
+        }
+      ],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "hydrating-essence",
+          "discount_percent": null
+        },
+        {
+          "product": "eye-cream",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A flat lay of label-free frosted bottles and jars, a pump bottle, two dropper bottles and a porcelain jar, on dusky blush stone in soft dusk light, calm night mood",
+          "alt": "The Evening Set",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "serum-refill",
+      "name": "Barrier Repair Serum Refill",
+      "description_html": "<p>A recyclable refill pouch of our best-loved serum. Pour it into your glass bottle and keep the dropper; it uses 70% less packaging than a new bottle.</p><h3>How to use</h3><ol><li>Unscrew the dropper from your glass bottle.</li><li>Snip the corner of the pouch and pour slowly.</li><li>Replace the dropper and recycle the pouch.</li></ol><h3>Ingredients</h3><p>Aqua, Niacinamide, Glycerin, Panthenol, Propanediol, Ceramide NP, Ceramide AP, Ceramide EOP, Phytosphingosine, Cholesterol, Sodium Hyaluronate, Carbomer, Xanthan Gum, Sodium Lauroyl Lactylate, Phenoxyethanol.</p>",
+      "price": 32,
+      "sale_price": null,
+      "categories": [
+        "sets",
+        "serums"
+      ],
+      "tags": [],
+      "attributes": {
+        "skin_type": [
+          "Dry",
+          "Sensitive",
+          "Normal",
+          "Combination"
+        ],
+        "concern": [
+          "Dryness",
+          "Redness"
+        ],
+        "key_ingredients": [
+          "Niacinamide 5%",
+          "Ceramides",
+          "Panthenol 2%"
+        ],
+        "free_from": [
+          "Fragrance",
+          "Alcohol",
+          "Parabens"
+        ],
+        "benefit": "Calming",
+        "size": "30 ml refill"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 80,
+        "status": "in_stock"
+      },
+      "subscription_plans": [
+        {
+          "name": "Every month",
+          "interval": "monthly",
+          "interval_count": 1,
+          "price": 27.2,
+          "trial_days": 0
+        },
+        {
+          "name": "Every 2 months",
+          "interval": "monthly",
+          "interval_count": 2,
+          "price": 28.8,
+          "trial_days": 0
+        }
+      ],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "barrier-serum",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A soft matte white label-free refill pouch standing next to a frosted glass dropper bottle on porcelain, minimal composition",
+          "alt": "Barrier Repair Serum Refill",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "cream-refill",
+      "name": "Daily Cloud Cream Refill",
+      "description_html": "<p>A refill pod that clicks into your Daily Cloud Cream jar. The same whipped cream, with a fraction of the packaging.</p><h3>How to use</h3><ol><li>Twist the empty pod out of your jar.</li><li>Click the new pod in until it sits flat.</li><li>Recycle the old pod with your paper and card.</li></ol><h3>Ingredients</h3><p>Aqua, Glycerin, Squalane, Caprylic/Capric Triglyceride, Cetearyl Olivate, Sorbitan Olivate, Ceramide NP, Sodium Hyaluronate, Panthenol, Tocopherol, Xanthan Gum, Phenoxyethanol.</p>",
+      "price": 28,
+      "sale_price": null,
+      "categories": [
+        "sets",
+        "moisturisers"
+      ],
+      "tags": [],
+      "attributes": {
+        "skin_type": [
+          "Normal",
+          "Combination",
+          "Dry"
+        ],
+        "concern": [
+          "Dryness"
+        ],
+        "key_ingredients": [
+          "Hyaluronic acid",
+          "Ceramides"
+        ],
+        "free_from": [
+          "Fragrance",
+          "Silicones"
+        ],
+        "benefit": "Moisturising",
+        "size": "50 ml refill"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 72,
+        "status": "in_stock"
+      },
+      "subscription_plans": [
+        {
+          "name": "Every month",
+          "interval": "monthly",
+          "interval_count": 1,
+          "price": 23.8,
+          "trial_days": 0
+        },
+        {
+          "name": "Every 2 months",
+          "interval": "monthly",
+          "interval_count": 2,
+          "price": 25.2,
+          "trial_days": 0
+        }
+      ],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [
+        {
+          "product": "cloud-cream",
+          "discount_percent": null
+        }
+      ],
+      "images": [
+        {
+          "prompt": "A white label-free refill pod beside an open frosted cream jar on pale blush stone, soft daylight",
+          "alt": "Daily Cloud Cream Refill",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    },
+    {
+      "slug": "discovery-kit",
+      "name": "The Discovery Kit",
+      "description_html": "<p>Five travel-size favourites to find your routine: Gentle Gel Cleanser, Daily Hydrating Essence, Barrier Repair Serum, Daily Cloud Cream and Sheer Shield SPF 50. Each mini lasts about two weeks.</p><h3>How to use</h3><ol><li>Use the minis morning and evening for two weeks.</li><li>Take the skin quiz to see what suits you best.</li><li>Go full size with the ones you love.</li></ol><h3>Ingredients</h3><p>See each product's page for its full ingredient list.</p>",
+      "price": 24,
+      "sale_price": null,
+      "categories": [
+        "sets"
+      ],
+      "tags": [
+        "limited edition"
+      ],
+      "attributes": {
+        "skin_type": [
+          "Dry",
+          "Oily",
+          "Combination",
+          "Normal",
+          "Sensitive"
+        ],
+        "benefit": "Hydrating",
+        "size": "5 travel sizes"
+      },
+      "options": [],
+      "stock": {
+        "tracking": true,
+        "level": 9,
+        "status": "in_stock"
+      },
+      "subscription_plans": [],
+      "quantity": {
+        "min": 1,
+        "inc": 1
+      },
+      "tiers": [],
+      "bundle_items": [],
+      "up_sells": [],
+      "cross_sells": [],
+      "images": [
+        {
+          "prompt": "Five small label-free travel bottles, jars and tubes standing in a neat row on frosted glass, soft daylight",
+          "alt": "The Discovery Kit",
+          "size": "1024x1024"
+        }
+      ],
+      "theme_template": null
+    }
+  ],
+  "pages": [
+    {
+      "slug": "about",
+      "title": "About Quietwell",
+      "template": null,
+      "content_html": "<h2>Fewer steps, better skin days</h2><p>Quietwell began in a small Portland studio with one question: what does skin actually need? Our founder, cosmetic chemist Noor Halvorsen, spent years formulating for big brands and watched routines grow to twelve steps and shelves fill with products that did the same thing.</p><p>We went the other way. A short range of formulas that work together, each with a clear job, the key ingredients up front and the strength where it matters.</p><h2>How we formulate</h2><ul><li>Every product does one job well, and says so on the box.</li><li>We test every formula on sensitive skin first.</li><li>No added fragrance, ever.</li><li>Refills for our best sellers, so the bottle stays on your shelf.</li></ul><h2>Made in small batches</h2><p>We make our formulas in small batches with a family-run lab in Oregon, so they reach you fresh. If something isn't right for your skin, we'll help you find what is, or refund it.</p>"
+    },
+    {
+      "slug": "ingredients",
+      "title": "Ingredient glossary",
+      "template": "ingredients",
+      "content_html": "<p>Every ingredient we use, in plain words: what it is and what it does for your skin. Products list their key ingredients up front, with the strength where it matters.</p><h2>Bisabolol</h2><p>A calming compound first found in chamomile. It helps soothe skin that is prone to irritation, which is why we pair it with retinol.</p><h2>Caffeine</h2><p>Helps the look of morning puffiness around the eyes, and gives eye creams that wide-awake, cooling feel.</p><h2>Centella asiatica</h2><p>A leafy plant long used to calm the skin. Its extract and madecassoside help soothe redness and comfort skin that feels hot or tight.</p><h2>Ceramides</h2><p>Lipids that occur naturally in the skin. They help hold skin cells together and keep moisture in, so the skin barrier stays strong.</p><h2>Ferulic acid</h2><p>A plant antioxidant that helps keep vitamin C stable and works alongside it against daily environmental stress.</p><h2>Glycerin</h2><p>A humectant that draws water into the outer layer of the skin and helps keep it there. Simple, gentle and in almost everything we make.</p><h2>Hyaluronic acid</h2><p>Holds many times its weight in water for a plumper, smoother look. We use three molecule sizes so it works at the surface and just below it.</p><h2>Lactic acid</h2><p>A gentle alpha hydroxy acid that loosens dull surface cells for a smoother, brighter look. Bigger molecules mean less sting than glycolic acid.</p><h2>Niacinamide</h2><p>A form of vitamin B3 that helps even out the look of skin tone, refine the look of pores and support the skin barrier. Comfortable for most skin types.</p><h2>Oat lipids</h2><p>Rich, skin-softening fats from oat kernels that cushion dry skin and help it feel comfortable after cleansing.</p><h2>Panthenol</h2><p>Pro-vitamin B5. It soothes and softens, and helps the skin hold on to water.</p><h2>Peptides</h2><p>Short chains of amino acids that help skin look firmer and smoother over time, without irritation.</p><h2>Retinol</h2><p>A form of vitamin A that encourages cell turnover for smoother texture and softer fine lines. Start slowly, at night, and wear SPF by day.</p><h2>Rosehip oil</h2><p>A light, golden seed oil rich in fatty acids that nourishes dry skin and leaves it soft by morning.</p><h2>Salicylic acid</h2><p>A beta hydroxy acid that dissolves in oil, so it can clear inside pores and help calm breakouts.</p><h2>Shea butter</h2><p>A rich, creamy butter that seals in moisture and comforts very dry skin.</p><h2>Squalane</h2><p>A light, stable oil that mimics the skin's own oils. It softens without feeling greasy and suits even oily skin.</p><h2>Sunflower seed oil</h2><p>A light oil rich in linoleic acid that helps dissolve makeup and SPF while leaving skin soft.</p><h2>Vitamin C</h2><p>An antioxidant that helps brighten the look of dull skin and fade the look of dark spots over time. Use it in the morning, under SPF.</p><h2>Vitamin E</h2><p>An antioxidant (tocopherol) that helps protect formulas and skin alike, and adds a little softness.</p><h2>Zinc oxide</h2><p>A mineral sunscreen filter that protects against both UVA and UVB light, gentle enough for sensitive skin.</p><h2>Zinc PCA</h2><p>A zinc salt that helps balance the look of oily skin and keeps shine in check.</p>"
+    },
+    {
+      "slug": "skin-quiz",
+      "title": "Skin quiz",
+      "template": "quiz",
+      "content_html": "<p>Answer two quick questions about your skin and we'll show you the products made for it. You can skip anything you're not sure about.</p>"
+    },
+    {
+      "slug": "contact",
+      "title": "Contact",
+      "template": null,
+      "content_html": "<p>Questions about a product, your routine or an order? Our skin team answers every message within one working day.</p><h2>Write to us</h2><p>care@quietwell.example</p><h2>Call us</h2><p>+1 (503) 555-0148, Monday to Friday, 9 am to 5 pm Pacific.</p><h2>Visit the studio</h2><p>27 Larch Row, Studio 4, Portland, OR 97209. Open for pickups on Saturdays, 10 am to 2 pm.</p>"
+    },
+    {
+      "slug": "shipping-returns",
+      "title": "Shipping & returns",
+      "template": null,
+      "content_html": "<h2>Shipping</h2><p>Orders ship from Portland within one working day. Standard shipping in the US takes 3 to 5 working days and is free over $50. Canada takes 5 to 8 working days at a flat rate.</p><h2>Subscriptions</h2><p>Subscriptions ship on the schedule you choose. Pause or cancel any time from your account; there are no fees.</p><h2>Returns</h2><p>Not right for your skin? Return any product, opened or not, within 30 days for a full refund. Email us and we'll send a prepaid label.</p>"
+    }
+  ],
+  "blog": {
+    "slug": "journal",
+    "title": "Journal",
+    "posts": [
+      {
+        "slug": "build-a-routine-in-five-steps",
+        "title": "How to build a routine in five steps",
+        "date": "2026-10-02",
+        "tags": [
+          "routines",
+          "guides"
+        ],
+        "content_html": "<p>A good routine is shorter than you think. Here are the five steps we come back to, and how to choose for your skin.</p><h2>1. Cleanse</h2><p>Use a gentle cleanser morning and night. Dry or sensitive skin likes a cream; oily skin likes a light gel. If you wear SPF or makeup, start the evening with a <a href=\"/products/cleansing-balm\">cleansing balm</a>.</p><h2>2. Hydrate</h2><p>An essence or toner preps damp skin for what comes next. Our <a href=\"/products/hydrating-essence\">Daily Hydrating Essence</a> suits almost everyone.</p><h2>3. Treat</h2><p>Pick one serum for your main concern: barrier repair for redness and dryness, vitamin C for dullness, niacinamide for pores, retinol for texture. Not sure? <a href=\"/pages/skin-quiz\">Take the skin quiz</a>.</p><h2>4. Moisturise</h2><p>Seal it all in. Light gel creams for oily skin, richer creams for dry.</p><h2>5. Protect</h2><p>Every morning, finish with a broad-spectrum SPF. It is the step that matters most.</p>",
+        "image": {
+          "prompt": "A minimal porcelain bathroom shelf in soft morning light with five label-free frosted bottles, a tube and a jar lined up in order, a small folded linen towel, no people",
+          "size": "1536x1024"
+        }
+      },
+      {
+        "slug": "retinol-without-the-drama",
+        "title": "Retinol, without the drama",
+        "date": "2026-10-16",
+        "tags": [
+          "ingredients"
+        ],
+        "content_html": "<p>Retinol is one of the best-studied skincare ingredients, and one of the most misunderstood. Here is how to start without the redness.</p><h2>Start low and slow</h2><p>Begin with a gentle strength, like the 0.3% in our <a href=\"/products/night-retinol\">Night Renewal Retinol</a>, two or three nights a week.</p><h2>Cushion it</h2><p>Apply to dry skin, then moisturise. On sensitive nights, swap in a barrier serum instead.</p><h2>Protect by day</h2><p>Retinol makes skin more sensitive to the sun, so SPF every morning is non-negotiable.</p>",
+        "image": {
+          "prompt": "A label-free frosted dropper bottle on a stone windowsill at dusk, deep teal evening sky softly out of focus, calm and quiet mood, no people",
+          "size": "1536x1024"
+        }
+      },
+      {
+        "slug": "why-we-refill",
+        "title": "Why we refill",
+        "date": "2026-10-30",
+        "tags": [
+          "refills",
+          "sustainability"
+        ],
+        "content_html": "<p>Our best sellers come in refills that use far less packaging. Here is how they work, and why we think the bottle should stay on your shelf.</p><h2>Keep the bottle</h2><p>Our glass bottles and jars are made to last. <a href=\"/products/serum-refill\">Serum refills</a> come in a recyclable pouch, and <a href=\"/products/cream-refill\">cream refills</a> click into your jar.</p><h2>Subscribe and save</h2><p>Put your refills on a schedule and save up to 15% on every delivery. Pause or cancel any time from your account.</p>",
+        "image": {
+          "prompt": "A frosted glass dropper bottle and a soft white refill pouch on a pale blush linen surface beside a small potted plant, soft daylight, minimal",
+          "size": "1536x1024"
+        }
+      }
+    ]
+  },
+  "menus": {
+    "main_menu": [
+      {
+        "name": "Shop",
+        "type": "url",
+        "value": "/products",
+        "items": [
+          {
+            "name": "Cleansers",
+            "type": "category",
+            "value": "cleansers",
+            "items": []
+          },
+          {
+            "name": "Toners & essences",
+            "type": "category",
+            "value": "toners",
+            "items": []
+          },
+          {
+            "name": "Serums & treatments",
+            "type": "category",
+            "value": "serums",
+            "items": []
+          },
+          {
+            "name": "Moisturisers",
+            "type": "category",
+            "value": "moisturisers",
+            "items": []
+          },
+          {
+            "name": "Sun care",
+            "type": "category",
+            "value": "sun-care",
+            "items": []
+          },
+          {
+            "name": "Complexion",
+            "type": "category",
+            "value": "complexion",
+            "items": []
+          },
+          {
+            "name": "Sets & refills",
+            "type": "category",
+            "value": "sets",
+            "items": []
+          },
+          {
+            "name": "Shop all",
+            "type": "url",
+            "value": "/products",
+            "items": []
+          }
+        ]
+      },
+      {
+        "name": "Skin quiz",
+        "type": "page",
+        "value": "skin-quiz",
+        "items": []
+      },
+      {
+        "name": "Ingredients",
+        "type": "page",
+        "value": "ingredients",
+        "items": []
+      },
+      {
+        "name": "Journal",
+        "type": "url",
+        "value": "/blogs/journal",
+        "items": []
+      },
+      {
+        "name": "About",
+        "type": "page",
+        "value": "about",
+        "items": []
+      }
+    ],
+    "footer_menu": [
+      {
+        "name": "Shop",
+        "type": "url",
+        "value": "/products",
+        "items": [
+          {
+            "name": "Best sellers",
+            "type": "url",
+            "value": "/products?sort=best_selling",
+            "items": []
+          },
+          {
+            "name": "New arrivals",
+            "type": "url",
+            "value": "/products?sort=newest",
+            "items": []
+          },
+          {
+            "name": "Sets & refills",
+            "type": "category",
+            "value": "sets",
+            "items": []
+          },
+          {
+            "name": "Sun care",
+            "type": "category",
+            "value": "sun-care",
+            "items": []
+          }
+        ]
+      },
+      {
+        "name": "Help",
+        "type": "page",
+        "value": "contact",
+        "items": [
+          {
+            "name": "Contact us",
+            "type": "page",
+            "value": "contact",
+            "items": []
+          },
+          {
+            "name": "Shipping & returns",
+            "type": "page",
+            "value": "shipping-returns",
+            "items": []
+          },
+          {
+            "name": "Skin quiz",
+            "type": "page",
+            "value": "skin-quiz",
+            "items": []
+          }
+        ]
+      },
+      {
+        "name": "Quietwell",
+        "type": "page",
+        "value": "about",
+        "items": [
+          {
+            "name": "Our story",
+            "type": "page",
+            "value": "about",
+            "items": []
+          },
+          {
+            "name": "Ingredient glossary",
+            "type": "page",
+            "value": "ingredients",
+            "items": []
+          },
+          {
+            "name": "Journal",
+            "type": "url",
+            "value": "/blogs/journal",
+            "items": []
+          }
+        ]
+      }
+    ]
+  },
+  "home_images": [
+    {
+      "key": "hero",
+      "size": "1024x1024",
+      "use": "home template, section \"hero\" (spotlight_hero), setting image. Square on purpose: the theme crops it into a 4:5 arch, so keep the subject centred.",
+      "alt": "A frosted serum bottle and an open jar of whipped cream on stacked stones by still water",
+      "prompt": "A label-free frosted glass dropper bottle with a deep teal cap and an open frosted jar of whipped cream on stacked porcelain stones beside still water, soft morning light, generous empty space above, centred"
+    },
+    {
+      "key": "story",
+      "size": "1024x1024",
+      "use": "home template, section \"story\" (story_split), setting image (also cropped into a 4:5 arch).",
+      "alt": "Measuring a clear serum into a beaker in our studio lab",
+      "prompt": "A formulator's hands (no face) measuring a clear serum into a glass beaker in a bright, minimal studio lab with plaster walls and frosted sea-glass bottles on a shelf, natural light"
+    }
+  ],
+  "theme_settings_notes": "Fill after import, by template and section id (all products, categories and pages are named by slug above): (1) Content pages must carry the demo storefront in storefront_ids. The glossary page MUST keep the slug \"ingredients\": the home \"ingredients\" section and the product \"key-ingredients\" section reference it by that slug. (2) home \"hero\" (spotlight_hero): image = home_images.hero; spotlight = {\"from\": \"products\", \"products\": [\"barrier-serum\"]} (a new store has no sales, so best-selling order is arbitrary). (3) home \"best-sellers\" (product_shelf): products = {\"from\": \"products\", \"products\": [\"barrier-serum\", \"night-retinol\", \"gentle-gel-cleanser\", \"cloud-cream\", \"bright-c-serum\", \"sheer-spf\", \"skin-tint\", \"pore-serum\"]}. (4) home \"routine\" (routine_steps): keep mode \"two\" and first_products {\"from\": \"all\", \"limit\": 24} or pick the morning steps explicitly; the routines build from the Routine step and Routine time attributes (one product per step, in step order). Set \"set\" = \"morning-set\" to show a native bundle as \"Get the full routine\". (5) home \"ingredients\" (ingredient_spotlight): names = \"Niacinamide, Vitamin C, Ceramides\". (6) home \"new-arrivals\" (product_shelf): products = {\"from\": \"products\", \"products\": [\"skin-tint\", \"pore-serum\", \"cleansing-balm\", \"spf-stick\"]}. (7) home \"story\" (story_split): image = home_images.story; link_href \"/pages/about\". (8) product \"results\" (before_after): disclaimer = \"Illustrative demo images.\" (the Barrier Repair Serum's photos captioned \"Before: day 1\" and \"After: 8 weeks of daily use\" feed it; keep those alt texts exactly). (9) product \"reviews\" (reviews_slot): set app and block only if a reviews app is installed on the demo store; otherwise it shows nothing. (10) Attributes: skin_type, concern, key_ingredients and free_from hold several values per product (multi-select); skin_type and concern must be filterable, and every attribute visible (the theme reads only visible attributes). The quiz answers in the home and page.quiz templates match these attribute values exactly. (11) Option value prices are added to the product price (e.g. Barrier Repair Serum 50 ml = $54). Shade values carry hex colours for the swatches. (12) Store settings: email sign-ups on (the footer newsletter band shows only then); the refund policy text set (the product page links to it); main_menu and footer_menu as above.",
+  "section_content": [
+    {
+      "templates": [
+        "home"
+      ],
+      "sections": {
+        "hero": {
+          "image": {
+            "$image": "hero"
+          },
+          "spotlight": {
+            "from": "products",
+            "products": [
+              "barrier-serum"
+            ]
+          }
+        },
+        "best-sellers": {
+          "products": {
+            "from": "products",
+            "products": [
+              "barrier-serum",
+              "night-retinol",
+              "gentle-gel-cleanser",
+              "cloud-cream",
+              "bright-c-serum",
+              "sheer-spf",
+              "skin-tint",
+              "pore-serum"
+            ]
+          }
+        },
+        "routine": {
+          "mode": "two",
+          "first_products": {
+            "from": "all",
+            "limit": 24
+          },
+          "set": "morning-set"
+        },
+        "ingredients": {
+          "names": "Niacinamide, Vitamin C, Ceramides"
+        },
+        "story": {
+          "image": {
+            "$image": "story"
+          },
+          "link_href": "/pages/about"
+        },
+        "new-arrivals": {
+          "products": {
+            "from": "products",
+            "products": [
+              "skin-tint",
+              "pore-serum",
+              "cleansing-balm",
+              "spf-stick"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "templates": [
+        "product"
+      ],
+      "sections": {
+        "results": {
+          "disclaimer": "Illustrative demo images."
+        }
+      }
+    }
+  ]
+}
