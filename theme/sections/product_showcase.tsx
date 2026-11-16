@@ -123,7 +123,7 @@ export default function ProductShowcase(p: Props) {
               gallery) stays in view while the other scrolls */}
           <div style={{ position: 'sticky', top: 'calc(var(--uk-header-sticky, 0px) + 24px)' }}>
             <div className="uk-media" style={{ aspectRatio: '4 / 5', borderRadius: 'var(--uk-radius-image, var(--uk-radius-lg))' }}>
-              {main ? <Image image={main} sizes="(max-width: 900px) 100vw, 640px" priority variantImage /> : <Icon name="droplet" size={64} />}
+              {main ? <Image image={main} sizes="(max-width: 900px) calc(100vw - 40px), 640px" priority variantImage /> : <Icon name="droplet" size={64} />}
             </div>
             {photos.length > 1 ? (
               <ul aria-label={t('details.photos') || undefined} style={{ display: 'flex', flexWrap: 'wrap', gap: 10, margin: '12px 0 0', padding: 0, listStyle: 'none' }}>

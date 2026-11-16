@@ -46,7 +46,7 @@ function Tile({ c, level, shape, row }: { c: CollectionData; level: 2 | 3; shape
     <li style={{ minWidth: 0, scrollSnapAlign: row ? 'start' : undefined }}>
       <a className="arch-tile" href={c.url} style={{ display: 'grid', gap: 'var(--uk-space-3)', justifyItems: 'center', color: 'inherit', textDecoration: 'none' }}>
         <span className="uk-media" style={{ width: '100%', aspectRatio: shape === 'circle' ? '1 / 1' : '4 / 5', borderRadius: radiusOf(shape) }}>
-          {c.image ? <Image image={c.image} alt="" sizes="(max-width: 900px) 45vw, 220px" /> : <Icon name="sparkle" size={40} />}
+          {c.image ? <Image image={c.image} alt="" sizes="(max-width: 900px) calc(45vw - 44px), 220px" /> : <Icon name="sparkle" size={40} />}
           {!c.image ? (
             <span aria-hidden="true" style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', fontFamily: 'var(--uk-font-heading)', fontSize: 'clamp(40px, 6vw, 64px)', color: 'var(--uk-color-accent)' }}>{c.name.slice(0, 1).toUpperCase()}</span>
           ) : null}

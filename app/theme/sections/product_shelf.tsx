@@ -276,7 +276,7 @@ export default function ProductShelf(props: Props) {
     swap: flag('card_photo_hover', true), plans: props.only === 'subscription',
   };
   const cols = props.columns === '2' ? 2 : props.columns === '3' ? 3 : 4;
-  const sizes = cols === 2 ? '(max-width: 900px) 50vw, 600px' : cols === 3 ? '(max-width: 900px) 50vw, 400px' : '(max-width: 900px) 50vw, 300px';
+  const sizes = cols === 2 ? '(max-width: 900px) calc(50vw - 34px), 600px' : cols === 3 ? '(max-width: 900px) calc(50vw - 34px), 400px' : '(max-width: 900px) calc(50vw - 34px), 300px';
   const row = props.layout === 'row' && !main;
   const level = props.heading || search ? 3 : 2;
   const filters = list?.filters ?? [];
