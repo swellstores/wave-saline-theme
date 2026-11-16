@@ -17,9 +17,9 @@ export const schema = {
     { id: 'count', type: 'select', label: 'How many', options: ['3', '4'], default: '3' },
     { id: 'filter_id', type: 'text', label: 'Key ingredients filter id (empty: search instead)' },
     { id: 'tone', type: 'select', label: 'Background', options: ['page', 'blush', 'sea', 'white'], default: 'sea' },
-    { id: 'background_colour', type: 'color', label: 'Background colour' },
-    { id: 'text_colour', type: 'color', label: 'Text colour' },
-    { id: 'accent_colour', type: 'color', label: 'Accent colour' },
+    { id: 'background_colour', type: 'color', label: 'Background color' },
+    { id: 'text_colour', type: 'color', label: 'Text color' },
+    { id: 'accent_colour', type: 'color', label: 'Accent color' },
   ],
 } as const;
 

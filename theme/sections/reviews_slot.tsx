@@ -14,9 +14,9 @@ export const schema = {
     { id: 'block', type: 'text', label: 'Reviews app widget (its id)' },
     { id: 'anchor', type: 'text', label: 'Anchor (the product\'s stars link to it)', default: 'reviews' },
     { id: 'tone', type: 'select', label: 'Background', options: ['white', 'page', 'blush', 'sea'], default: 'white' },
-    { id: 'background_colour', type: 'color', label: 'Background colour' },
-    { id: 'text_colour', type: 'color', label: 'Text colour' },
-    { id: 'accent_colour', type: 'color', label: 'Accent colour' },
+    { id: 'background_colour', type: 'color', label: 'Background color' },
+    { id: 'text_colour', type: 'color', label: 'Text color' },
+    { id: 'accent_colour', type: 'color', label: 'Accent color' },
   ],
 } as const;
 

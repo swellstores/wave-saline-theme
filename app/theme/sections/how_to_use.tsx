@@ -15,9 +15,9 @@ export const schema = {
     { id: 'image', type: 'image', label: 'Image (a texture or application photo)' },
     { id: 'steps', type: 'list', label: 'Steps (when the product has none)', max: 6, item: [{ id: 'text', type: 'textarea', label: 'Step' }], default: [] },
     { id: 'tone', type: 'select', label: 'Background', options: ['page', 'blush', 'sea', 'white'], default: 'page' },
-    { id: 'background_colour', type: 'color', label: 'Background colour' },
-    { id: 'text_colour', type: 'color', label: 'Text colour' },
-    { id: 'accent_colour', type: 'color', label: 'Accent colour' },
+    { id: 'background_colour', type: 'color', label: 'Background color' },
+    { id: 'text_colour', type: 'color', label: 'Text color' },
+    { id: 'accent_colour', type: 'color', label: 'Accent color' },
   ],
 } as const;
 

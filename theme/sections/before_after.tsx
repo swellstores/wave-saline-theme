@@ -1,7 +1,7 @@
 import { Container, Eyebrow, Heading, Image, sectionColours } from 'ui-kit';
 import type { ImageData, ProductData, SiteInfo, Translate } from 'ui-kit';
 
-// Before and after photos side by side, labelled, with a caption and the merchant's small print. The pairs come from the
+// Before and after photos side by side, labeled, with a caption and the merchant's small print. The pairs come from the
 // product's own photos whose captions start with "before" and "after" (the first before with the first after, and so
 // on; the after photo's caption, without the word, is the pair's caption: "After: 8 weeks" → "8 weeks"), so each
 // product shows its own results; or from photos uploaded here. Nothing without a pair, never stand-in results.
@@ -25,9 +25,9 @@ export const schema = {
     },
     { id: 'disclaimer', type: 'text', label: 'Small print', default: 'Individual results vary.' },
     { id: 'tone', type: 'select', label: 'Background', options: ['page', 'blush', 'sea', 'white'], default: 'page' },
-    { id: 'background_colour', type: 'color', label: 'Background colour' },
-    { id: 'text_colour', type: 'color', label: 'Text colour' },
-    { id: 'accent_colour', type: 'color', label: 'Accent colour' },
+    { id: 'background_colour', type: 'color', label: 'Background color' },
+    { id: 'text_colour', type: 'color', label: 'Text color' },
+    { id: 'accent_colour', type: 'color', label: 'Accent color' },
   ],
 } as const;
 

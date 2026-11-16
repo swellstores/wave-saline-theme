@@ -33,9 +33,9 @@ export const schema = {
     { id: 'set', type: 'product', label: 'The whole routine as one product (a bundle)' },
     { id: 'total', type: 'select', label: 'Routine total', options: ['show', 'hide'], default: 'show' },
     { id: 'tone', type: 'select', label: 'Background', options: ['page', 'blush', 'sea', 'white'], default: 'page' },
-    { id: 'background_colour', type: 'color', label: 'Background colour' },
-    { id: 'text_colour', type: 'color', label: 'Text colour' },
-    { id: 'accent_colour', type: 'color', label: 'Accent colour' },
+    { id: 'background_colour', type: 'color', label: 'Background color' },
+    { id: 'text_colour', type: 'color', label: 'Text color' },
+    { id: 'accent_colour', type: 'color', label: 'Accent color' },
   ],
 } as const;
 
@@ -57,7 +57,7 @@ const itemsOf = (l: ProductList | null | undefined) => (l && Array.isArray(l.ite
 
 // A list's products as steps: the typed name for each place, else the product's step attribute. Attribute-named steps
 // keep one product per step (the first in the list; the page's own product comes first, so it keeps its step) and go in
-// the step order (unknown steps after the known ones, as listed), so a whole catalogue still reads as one routine.
+// the step order (unknown steps after the known ones, as listed), so a whole catalog still reads as one routine.
 function stepsOf(items: ProductData[], typed: string[], attr: string[], order: string[], only: boolean, here: string | null): Step[] {
   const all = items.map((p, i) => ({ p, label: typed[i] ?? attrOf(p, attr)?.values[0] ?? '', here: !!here && p.url === here }));
   const kept = only ? all.filter((s) => s.label) : all;

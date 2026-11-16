@@ -3,7 +3,7 @@ import type { ImageData, PageData, SiteInfo, TextBlock, Translate } from 'ui-kit
 
 // An ingredient glossary from a content page the merchant writes in Swell: each heading in the page names an
 // ingredient, the paragraphs (and a first photo) after it describe it. Shown as an A to Z index (letters without an
-// entry are greyed out) and the entries by letter, each with its own anchor (a product's key ingredients link to it)
+// entry are grayed out) and the entries by letter, each with its own anchor (a product's key ingredients link to it)
 // and a link to the products that have it: the store's search, or a filter when the merchant names the attribute's
 // filter. The index sticks right below a sticky header (ui-kit's --uk-header-sticky). Text before the first heading is
 // the page's intro. A page without headings shows as plain text.

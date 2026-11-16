@@ -19,9 +19,9 @@ export const schema = {
     { id: 'concern_attribute', type: 'text', label: 'Concerns attribute (shown as links)', default: 'Concern' },
     { id: 'free_from_attribute', type: 'text', label: 'Free-from attribute', default: 'Free from' },
     { id: 'tone', type: 'select', label: 'Background', options: ['blush', 'page', 'sea', 'white'], default: 'blush' },
-    { id: 'background_colour', type: 'color', label: 'Background colour' },
-    { id: 'text_colour', type: 'color', label: 'Text colour' },
-    { id: 'accent_colour', type: 'color', label: 'Accent colour' },
+    { id: 'background_colour', type: 'color', label: 'Background color' },
+    { id: 'text_colour', type: 'color', label: 'Text color' },
+    { id: 'accent_colour', type: 'color', label: 'Accent color' },
   ],
 } as const;
 

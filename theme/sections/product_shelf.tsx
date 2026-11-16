@@ -28,9 +28,9 @@ export const schema = {
     { id: 'show_count', type: 'select', label: 'Product count', options: ['show', 'hide'], default: 'show' },
     { id: 'search_box', type: 'select', label: 'Search box (search page)', options: ['hide', 'show'], default: 'hide' },
     { id: 'tone', type: 'select', label: 'Background', options: ['page', 'blush', 'sea', 'white'], default: 'page' },
-    { id: 'background_colour', type: 'color', label: 'Background colour' },
-    { id: 'text_colour', type: 'color', label: 'Text colour' },
-    { id: 'accent_colour', type: 'color', label: 'Accent colour' },
+    { id: 'background_colour', type: 'color', label: 'Background color' },
+    { id: 'text_colour', type: 'color', label: 'Text color' },
+    { id: 'accent_colour', type: 'color', label: 'Accent color' },
   ],
 } as const;
 
@@ -127,7 +127,7 @@ function Card({ p, t, o, level, sizes, priority }: { p: ProductData; t: Translat
   const tags = (p.tags ?? []).filter((tag) => o.badges.includes(tag.trim().toLowerCase())).slice(0, 2);
   const shade = (p.options ?? []).find((op) => op.variant && o.shades.includes(op.name.trim().toLowerCase()));
   const shades = shade ? shade.values.length : 0;
-  // the shades' own swatches (Swell's option value colours or images), at most five; none: the count alone
+  // the shades' own swatches (Swell's option value colors or images), at most five; none: the count alone
   const dots = shade ? (shade.choices ?? []).filter((c) => c.swatch && (c.swatch.color || c.swatch.image)).slice(0, 5) : [];
   const line = [attrOf(p, o.subtitle)?.values.slice(0, 2).join(', '), attrOf(p, o.size)?.values[0]].filter(Boolean).join(' · ');
   const plans = p.purchase?.subscription?.plans ?? [];

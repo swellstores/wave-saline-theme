@@ -21,9 +21,9 @@ export const schema = {
     { id: 'spotlight', type: 'product_list', label: 'Featured product (the first of this list)', max: 1, default: { from: 'all', sort: 'best_selling', limit: 1 } },
     { id: 'spotlight_label', type: 'text', label: 'Featured product label', default: 'Best seller' },
     { id: 'tone', type: 'select', label: 'Background', options: ['blush', 'page', 'sea', 'white'], default: 'blush' },
-    { id: 'background_colour', type: 'color', label: 'Background colour' },
-    { id: 'text_colour', type: 'color', label: 'Text colour' },
-    { id: 'accent_colour', type: 'color', label: 'Accent colour' },
+    { id: 'background_colour', type: 'color', label: 'Background color' },
+    { id: 'text_colour', type: 'color', label: 'Text color' },
+    { id: 'accent_colour', type: 'color', label: 'Accent color' },
   ],
 } as const;
 

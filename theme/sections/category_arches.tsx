@@ -16,9 +16,9 @@ export const schema = {
     { id: 'layout', type: 'select', label: 'Layout (row: one line that swipes on a phone)', options: ['row', 'grid'], default: 'row' },
     { id: 'page_list', type: 'select', label: 'The categories page\'s own list (its heading is the page\'s)', options: ['no', 'yes'], default: 'no' },
     { id: 'tone', type: 'select', label: 'Background', options: ['page', 'blush', 'sea', 'white'], default: 'page' },
-    { id: 'background_colour', type: 'color', label: 'Background colour' },
-    { id: 'text_colour', type: 'color', label: 'Text colour' },
-    { id: 'accent_colour', type: 'color', label: 'Accent colour' },
+    { id: 'background_colour', type: 'color', label: 'Background color' },
+    { id: 'text_colour', type: 'color', label: 'Text color' },
+    { id: 'accent_colour', type: 'color', label: 'Accent color' },
   ],
 } as const;
 
