@@ -3,7 +3,9 @@
   "core": "../../theme-core",
   "theme": "../../theme-beauty",
   "files": {
-    "swell.json": "a310fdcbcdf01b70cf2c6a6f20f0deb6c2b393aa6b2ad05b9a681d4e6757ec0a",
+    ".gitignore": "733961d725dbb9949a0c56081b74be6b056cdca54a228e40141b6d051dd63ecb",
+    "DESCRIPTION.md": "c47f9a3623c955790aec89e7be4b3b4e44ca97d8ee9ea252e1d728684f3dccb0",
+    "swell.json": "747e8c8d19a478fef2b4a1c8fb5c6dd1c72a55ddbc87e02379cff49700167032",
     "theme/blocks/collection_card.tsx": "ad37d0f7982a46f931a5ea0cd1cb215a4186e41ac147c1dd4e3e099ab72f94f8",
     "theme/blocks/hotspot.tsx": "b6384925cc674f15cc1fb1e4c30edb10e668bcbdc4c84a7633f6fd219f21ba94",
     "theme/blocks/link_column.tsx": "3d3bec86078dcf702fc8368d0ac8f1941217064b09350e060946e2dc6f04e8a8",
