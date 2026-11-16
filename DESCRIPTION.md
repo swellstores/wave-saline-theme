@@ -10,10 +10,10 @@ Saline is a theme for skincare, makeup, hair and body brands whose shoppers ask 
 
 **Cards that sell.** Product cards show a second photo on hover, sale, sold-out and tag badges such as Bestseller or New, a benefit and size line, up to five shade swatches and a quick add. A subscribe-and-save row lists only products with subscription plans.
 
-**Your look, without code.** Set fonts, type size, spacing, page width, buttons and cards for the whole store in Wave's Theme tab, give any section its own colours, or ask the agent to recolour the whole store. Card options, badge tags and the quick filters are set once in the Theme tab.
+**Your look, without code.** Set fonts, type size, spacing, page width, buttons and cards for the whole store in Wave's Theme tab, give any section its own colors, or ask the agent to recolor the whole store. Card options, badge tags and the quick filters are set once in the Theme tab.
 
 **Edit it in Wave.** Click any section to change its words, photos and settings, move or hide sections, or ask Wave's AI agent for a change in plain words.
 
-**Light and accessible.** Pages render on the server, and the quiz, filters, quick add and panels are plain links and forms that work without scripts. Images keep their space, every text colour meets AA contrast, and screen readers hear ratings and routine steps in full.
+**Light and accessible.** Pages render on the server, and the quiz, filters, quick add and panels are plain links and forms that work without scripts. Images keep their space, every text color meets AA contrast, and screen readers hear ratings and routine steps in full.
 
 **Good to know.** The signature features need a few product attributes (Skin type and Concern set as filterable, Key ingredients, Routine step and time, Benefit, Size) and a glossary page; each section stays hidden until its data exists. Quiz answers are typed in and must match your attribute values. Star ratings and reviews need a reviews app. Before and after pairs sit side by side, without a drag slider. Subscribe-and-save cards link to the product to choose a plan. There is no image zoom, product video, quick view, sticky add-to-cart bar, wishlist or swatch filters yet, and the fonts cover Western European letters for now.
