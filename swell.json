@@ -4,8 +4,6 @@
   "type": "theme",
   "version": "0.1.0",
   "description": "A clean yet warm theme for beauty and skincare brands",
-  "price": 320,
-  "price_interval": "once",
   "preview_src": "assets/preview.png",
   "preview_mobile_src": "assets/preview-mobile.png",
   "theme": {
