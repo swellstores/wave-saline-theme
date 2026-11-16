@@ -5,7 +5,7 @@
   "files": {
     ".gitignore": "733961d725dbb9949a0c56081b74be6b056cdca54a228e40141b6d051dd63ecb",
     "DESCRIPTION.md": "4c82f0ad71daa3e1ba2db2bacb216070eafa769f1420d48630e4b4ce1c154b15",
-    "swell.json": "a61a65b96122457e7aa5d1642099a3aaf2c279e4d0999022a9c73ac61b42807e",
+    "swell.json": "cb0cdc40b5a7ed3593e020e6a5abfee6add8dd2b061e6fb21af34ba2c7461de0",
     "theme/blocks/collection_card.tsx": "2ca11a8f3a591fc835abc5ade4396b13cc8202908d0b8bff1d862df40d643f5f",
     "theme/blocks/hotspot.tsx": "b6384925cc674f15cc1fb1e4c30edb10e668bcbdc4c84a7633f6fd219f21ba94",
     "theme/blocks/link_column.tsx": "3d3bec86078dcf702fc8368d0ac8f1941217064b09350e060946e2dc6f04e8a8",
