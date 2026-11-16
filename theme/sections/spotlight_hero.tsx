@@ -8,9 +8,9 @@ import type { ImageData, ProductList, SiteInfo, Translate } from 'ui-kit';
 export const schema = {
   label: 'Spotlight hero',
   fields: [
-    { id: 'eyebrow', type: 'text', label: 'Eyebrow', default: 'Considered skincare' },
-    { id: 'heading', type: 'text', label: 'Heading', default: 'Your daily ritual, simplified' },
-    { id: 'text', type: 'textarea', label: 'Text', default: 'A few thoughtful formulas, chosen for your skin and built into routines that fit your day.' },
+    { id: 'eyebrow', type: 'text', label: 'Eyebrow', default: 'Skincare' },
+    { id: 'heading', type: 'text', label: 'Heading', default: 'Discover our best sellers' },
+    { id: 'text', type: 'textarea', label: 'Text', default: 'Find the right products for your skin and your routine.' },
     { id: 'cta_label', type: 'text', label: 'Button label', default: 'Shop best sellers' },
     { id: 'cta_href', type: 'url', label: 'Button link', default: '/products?sort=best_selling' },
     { id: 'secondary_label', type: 'text', label: 'Second link label', default: 'Take the skin quiz' },

@@ -6,8 +6,8 @@
       "id": "newsletter",
       "type": "email_signup",
       "props": {
-        "heading": "Skin notes, once a month",
-        "text": "New launches, routine tips and the occasional early offer.",
+        "heading": "Stay in touch",
+        "text": "Sign up to get emails from us.",
         "button_label": "Subscribe",
         "note": "Unsubscribe at any time."
       }

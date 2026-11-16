@@ -6,9 +6,9 @@ import type { ImageData, SiteInfo, Translate } from 'ui-kit';
 export const schema = {
   label: 'Story split',
   fields: [
-    { id: 'eyebrow', type: 'text', label: 'Eyebrow', default: 'Our approach' },
-    { id: 'heading', type: 'text', label: 'Heading', default: 'Fewer steps, better skin days' },
-    { id: 'text', type: 'textarea', label: 'Text', default: 'We make a small range of products that work well together, so your routine stays simple and you always know what each step is for.' },
+    { id: 'eyebrow', type: 'text', label: 'Eyebrow', default: 'About us' },
+    { id: 'heading', type: 'text', label: 'Heading', default: 'Our story' },
+    { id: 'text', type: 'textarea', label: 'Text', default: 'Learn more about who we are and what we make.' },
     { id: 'points', type: 'list', label: 'Points', max: 4, item: [{ id: 'text', type: 'text', label: 'Point' }], default: [] },
     { id: 'link_label', type: 'text', label: 'Link label', default: 'Read our story' },
     { id: 'link_href', type: 'url', label: 'Link', default: '/pages/about' },
