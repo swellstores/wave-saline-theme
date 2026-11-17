@@ -18,7 +18,7 @@
       "features": ["filters", "quick_add", "subscriptions", "swatches", "bundles", "ingredients", "routines"],
       "catalog_sizes": ["few", "some"],
       "best_for": "Skincare, makeup and body care brands with 10 to 300 products",
-      "demo_url": "https://quietwell-demo--u60y3dwc.swell.store/__demo"
+      "demo_url": "https://quietwell-demo--u60y3dwc--preview.swell.store/__demo"
     },
     "apps": []
   }
