@@ -1,41 +1,25 @@
 {
-	"id": "saline",
-	"name": "Saline",
-	"type": "theme",
-	"version": "1.0.5",
-	"description": "A clean yet warm theme for beauty and skincare brands",
-	"support_email": "support@swell.is",
-	"documentation_url": "https://developers.swell.is/app-guides/wave",
-	"preview_src": "assets/preview.png",
-	"preview_mobile_src": "assets/preview-mobile.png",
-	"theme": {
-		"storefront": {
-			"app": "wave"
-		},
-		"listing": {
-			"industries": [
-				"beauty"
-			],
-			"styles": [
-				"refined",
-				"minimal"
-			],
-			"features": [
-				"filters",
-				"quick_add",
-				"subscriptions",
-				"swatches",
-				"bundles",
-				"ingredients",
-				"routines"
-			],
-			"catalog_sizes": [
-				"few",
-				"some"
-			],
-			"best_for": "Skincare, makeup and body care brands with 10 to 300 products",
-			"demo_url": "https://quietwell-demo--u60y3dwc--preview.swell.store/__demo"
-		},
-		"apps": []
-	}
+  "id": "saline",
+  "name": "Saline",
+  "type": "theme",
+  "version": "1.0.5",
+  "description": "A clean yet warm theme for beauty and skincare brands",
+  "support_email": "support@swell.is",
+  "documentation_url": "https://developers.swell.is/app-guides/wave",
+  "preview_src": "assets/preview.png",
+  "preview_mobile_src": "assets/preview-mobile.png",
+  "theme": {
+    "storefront": {
+      "app": "wave"
+    },
+    "listing": {
+      "industries": ["beauty"],
+      "styles": ["refined", "minimal"],
+      "features": ["filters", "quick_add", "subscriptions", "swatches", "bundles", "ingredients", "routines"],
+      "catalog_sizes": ["few", "some"],
+      "best_for": "Skincare, makeup and body care brands with 10 to 300 products",
+      "demo_url": "https://quietwell-demo--u60y3dwc--preview.swell.store/__demo"
+    },
+    "apps": []
+  }
 }
