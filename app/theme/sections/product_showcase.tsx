@@ -1,67 +1,67 @@
 import type { ReactElement } from 'react';
-import { Breadcrumbs, Container, Heading, Icon, Image, ProductForm, RichText, SellList, countryNames } from 'ui-kit';
-import type { ProductData, ProductList, SiteInfo, TextBlock, Translate } from 'ui-kit';
+import { Container, Icon, Image, pricesHiddenFor, ProductInfo } from 'ui-kit';
+import type { ProductData, SiteInfo, Translate } from 'ui-kit';
 
 // A beauty product page's top: the gallery (the chosen shade's photo large, then every photo; photos captioned "before"
-// or "after" stay out of it for the before-and-after section) beside the details: the trail, the name, an attribute under
-// it (a benefit) with the size (the theme settings name both, as for the cards), a reviews app's stars (a link to the
-// reviews), the skin types it suits as links to the products filtered by them, the add-to-cart form (shades and sizes,
-// subscribe and save, quantity), the store's own facts (its refund policy, where it ships), the up-sells, and folding
-// panels: the description's opening, one panel per heading in the description (How to use, Ingredients...), the
-// attributes the merchant names, then the merchant's notes for every product. Everything about the product comes from
-// Swell; fixed words come from Store text.
+// or "after" stay out of it for the before-and-after section) beside the details, a column of blocks the merchant
+// orders, hides and adds to (2026-11-25; ui-kit ProductInfo: one product form for the price, options, purchase options,
+// quantity and button wherever they sit). By default as before: the trail, the name, an attribute under it (a benefit)
+// with the size (the theme settings name both, as for the cards), a reviews app's stars (a link to the reviews), the
+// skin types it suits as links to the products filtered by them, the price, shades and sizes, subscribe and save, the
+// quantity, the button, the store's own facts (its refund policy, where it ships), the up-sells, and folding panels:
+// the description's opening, one panel per heading in the description (How to use, Ingredients...), the attributes the
+// merchant names, then the merchant's notes for every product. The core blocks take the theme's type here (styles
+// below). The retired fields are what blocks hold now; a template from before blocks is read with the default blocks.
+// Everything about the product comes from Swell; fixed words come from Store text.
 export const schema = {
   label: 'Product showcase',
   fields: [
     { id: 'product', type: 'product', label: 'Product', default: 'current' },
-    { id: 'skin_attribute', type: 'text', label: 'Skin type attribute (shown as links)', default: 'Skin type' },
-    { id: 'panel_attributes', type: 'text', label: 'Attributes shown as folding panels (comma-separated)', default: 'How to use, Ingredients' },
     { id: 'hide_photos', type: 'text', label: 'Photo captions left out of the gallery (comma-separated)', default: 'before, after' },
-    { id: 'show_quantity', type: 'select', label: 'Quantity box', options: ['show', 'hide'], default: 'show' },
-    { id: 'purchase_default', type: 'select', label: 'Purchase option chosen first', options: ['one_time', 'subscribe'], default: 'one_time' },
-    { id: 'pairs', type: 'product_list', label: 'Pairs with (the product\'s up-sells)', max: 4, default: { from: 'up_sells', limit: 3 } },
-    { id: 'facts', type: 'select', label: 'Store facts (refund policy, where it ships)', options: ['show', 'hide'], default: 'show' },
-    { id: 'open_first', type: 'select', label: 'First panel open', options: ['yes', 'no'], default: 'yes' },
+    { id: 'skin_attribute', type: 'text', label: 'Skin type attribute (shown as links)', retired: true },
+    { id: 'panel_attributes', type: 'text', label: 'Attributes shown as folding panels (comma-separated)', retired: true },
+    { id: 'show_quantity', type: 'select', label: 'Quantity box', options: ['show', 'hide'], retired: true },
+    { id: 'purchase_default', type: 'select', label: 'Purchase option chosen first', options: ['one_time', 'subscribe'], retired: true },
+    { id: 'pairs', type: 'product_list', label: 'Pairs with (the product\'s up-sells)', max: 4, retired: true },
+    { id: 'facts', type: 'select', label: 'Store facts (refund policy, where it ships)', options: ['show', 'hide'], retired: true },
+    { id: 'open_first', type: 'select', label: 'First panel open', options: ['yes', 'no'], retired: true },
     {
-      id: 'details', type: 'list', label: 'Panels on every product (put product facts in its description)', max: 4,
+      id: 'details', type: 'list', label: 'Panels on every product (put product facts in its description)', max: 4, retired: true,
       item: [
         { id: 'title', type: 'text', label: 'Title' },
         { id: 'body', type: 'textarea', label: 'Text' },
       ],
-      default: [],
     },
   ],
-  blocks: { types: ['text'], max: 4 },
+  blocks: {
+    types: [
+      'product_breadcrumbs', 'product_title', 'product_benefit', 'review_stars', 'skin_types', 'product_price', 'variant_picker', 'purchase_choice', 'product_quantity',
+      'add_to_cart', 'product_stock', 'store_facts', 'pairs_with', 'product_panels', 'product_description', 'bundle_items', 'collapsible_row', 'text', 'promises', 'app_block',
+    ],
+    max: 30,
+    default: [
+      { type: 'product_breadcrumbs' }, { type: 'product_title' }, { type: 'product_benefit' }, { type: 'review_stars' }, { type: 'skin_types', props: { attribute: 'Skin type' } },
+      { type: 'product_price' }, { type: 'variant_picker' }, { type: 'purchase_choice', props: { first: 'one_time' } }, { type: 'product_quantity' }, { type: 'add_to_cart' },
+      { type: 'store_facts' }, { type: 'pairs_with', props: { products: { from: 'up_sells', limit: 3 } } },
+      { type: 'product_panels', props: { attributes: 'How to use, Ingredients', open_first: 'yes', details: [] } },
+    ],
+    required: ['add_to_cart'],
+  },
 } as const;
 
 // The gallery's thumbnails outline on hover, the folding panels' titles take the accent on hover (theme section styles).
 export const styles = `
 & a[data-site-photo]:hover { box-shadow: inset 0 0 0 2px var(--uk-color-line-strong); }
 & .uk-disclosure > summary:hover { color: var(--uk-color-accent); }
+& [data-block-type="product_title"] .uk-heading { font-size: var(--uk-heading-lg); }
+& .uk-product-info > div:not([data-block]) + [data-block-type="product_benefit"] { margin-top: calc(-1 * var(--uk-space-5)); }
+& .uk-product-info > div:not([data-block]) + [data-block-type="review_stars"], & [data-block-type="product_benefit"] + [data-block-type="review_stars"] { margin-top: calc(var(--uk-space-3) - var(--uk-space-5)); }
+& [data-block-type="pairs_with"] h2 { font-family: var(--uk-font-body); font-size: 11.5px !important; font-weight: 700 !important; letter-spacing: .14em; text-transform: uppercase; color: var(--uk-color-text-muted) !important; }
 `;
 
-type Props = {
-  blocks?: ReactElement[]; // core text blocks, under the buy box
-  t: Translate; site?: SiteInfo; product?: ProductData | null; pairs?: ProductList | null;
-  skin_attribute?: string; panel_attributes?: string; hide_photos?: string;
-  show_quantity?: string; purchase_default?: string; facts?: string; open_first?: string; details?: { title?: string; body?: string }[];
-};
-type Panel = { title: string; blocks: TextBlock[]; text: string };
+type Props = { blocks?: ReactElement[]; t: Translate; site?: SiteInfo; product?: ProductData | null; hide_photos?: string };
 
 const words = (s: string | undefined): string[] => (s ?? '').split(',').map((w) => w.trim().toLowerCase()).filter(Boolean);
-const attrOf = (p: ProductData, names: string[]) => (p.attributes ?? []).find((a) => names.includes(a.name.trim().toLowerCase()) || names.includes(a.id.toLowerCase()));
-
-function Stars({ value }: { value: number }) {
-  const share = Math.max(0, Math.min(100, Math.round((value / 5) * 1000) / 10));
-  return (
-    <span aria-hidden="true" style={{ position: 'relative', display: 'inline-flex', flex: 'none', color: 'var(--uk-color-line-strong)' }}>
-      <span style={{ display: 'inline-flex', gap: 2 }}>{[0, 1, 2, 3, 4].map((i) => <Icon key={i} name="star" size={16} />)}</span>
-      <span style={{ position: 'absolute', top: 0, left: 0, bottom: 0, width: `${share}%`, overflow: 'hidden', display: 'inline-flex', gap: 2, color: 'var(--uk-color-highlight)' }}>
-        {[0, 1, 2, 3, 4].map((i) => <Icon key={i} name="star" size={16} />)}
-      </span>
-    </span>
-  );
-}
 
 export default function ProductShowcase(p: Props) {
   const { t, site } = p;
@@ -71,49 +71,7 @@ export default function ProductShowcase(p: Props) {
   const hidden = words(p.hide_photos);
   const photos = (item.images ?? []).filter((im) => im && im.url && !hidden.some((w) => (im.alt ?? '').trim().toLowerCase().startsWith(w)));
   const main = item.selected?.image ?? photos[0] ?? item.image;
-  // the attributes under the name: the theme's settings (their defaults without theme settings in the site data)
-  const ts = site?.theme_settings ?? {};
-  const benefit = words(typeof ts.benefit_attribute === 'string' ? ts.benefit_attribute : 'Benefit');
-  const size = words(typeof ts.size_attribute === 'string' ? ts.size_attribute : 'Size');
-  const line = [attrOf(item, benefit)?.values.slice(0, 2).join(', '), attrOf(item, size)?.values[0]].filter(Boolean).join(' · ');
-  const skin = attrOf(item, words(p.skin_attribute));
-  const rating = item.rating && item.rating.count > 0 ? item.rating : null;
-  const average = rating ? String(Math.round(rating.average * 10) / 10) : '';
-
-  // the description: its opening, then one panel per heading; then the named attributes the description doesn't cover
-  const intro: TextBlock[] = [];
-  const panels: Panel[] = [];
-  let open: Panel | null = null;
-  for (const b of item.description ?? []) {
-    if (!b || typeof b.text !== 'string') continue;
-    if (b.kind === 'h' && b.text.trim()) {
-      open = { title: b.text.trim(), blocks: [], text: '' };
-      panels.push(open);
-    } else if (open) open.blocks.push(b);
-    else intro.push(b);
-  }
-  const titles = new Set(panels.map((x) => x.title.toLowerCase()));
-  for (const name of words(p.panel_attributes)) {
-    const a = attrOf(item, [name]);
-    if (a && !titles.has(a.name.trim().toLowerCase())) {
-      titles.add(a.name.trim().toLowerCase());
-      panels.push({ title: a.name, blocks: [], text: a.values.join(', ') });
-    }
-  }
-  for (const d of p.details ?? []) if (d && d.title && d.body) panels.push({ title: d.title, blocks: [], text: d.body });
-  const folds = [...(intro.some((b) => b.text) ? [{ title: t('details.overview'), blocks: intro, text: '' }] : []), ...panels.filter((x) => x.blocks.length || x.text)];
-
-  const refund = p.facts !== 'hide' ? (site?.store?.policies ?? []).find((x) => x.id === 'refund') : undefined;
-  const countries = p.facts !== 'hide' ? site?.store?.countries ?? [] : [];
-  const ships = countries.length > 1 ? t('details.ships_to', { count: countries.length }) : countries.length === 1 ? t('details.ships_within', { country: countryNames(site?.locale)(countries[0]) }) : '';
-  const labels = {
-    add: t('product.add_to_cart'), sold_out: t('product.sold_out'), unavailable: t('product.unavailable'), preorder: t('product.preorder'), backorder: t('product.backorder'),
-    was: t('product.was'), now: t('product.now'), quantity: p.show_quantity === 'hide' ? '' : t('common.quantity'), purchase: t('product.purchase_options'), one_time: t('product.one_time'),
-    subscribe: t('product.subscribe'), trial: t('product.trial'), save: (percent: number) => t('product.save', { percent }),
-    delivered: (every: string) => t('product.delivered', { every }), billed: (every: string) => t('product.billed', { every }),
-    payments: (count: number) => t('product.payments', { count }), trial_then: (days: string, price: string) => t('product.trial_then', { days, price }),
-    promise: t('product.promise'),
-  };
+  const pricesHidden = pricesHiddenFor(site, t('product.sign_in_prices'), { label: t('product.prices_pending'), href: site?.theme_settings?.apply_page });
 
   return (
     <section style={{ padding: 'var(--uk-space-5) 0 var(--uk-space-8)' }}>
@@ -138,77 +96,10 @@ export default function ProductShowcase(p: Props) {
             ) : null}
           </div>
 
-          <div style={{ position: 'sticky', top: 'calc(var(--uk-header-sticky, 0px) + 24px)', display: 'grid', gap: 'var(--uk-space-5)' }}>
-            <div>
-              <Breadcrumbs items={[t('navigation.home') ? { name: t('navigation.home'), url: '/' } : null, item.category, { name: item.name, url: item.url }]} label={t('navigation.breadcrumb')} />
-              <div style={{ marginTop: 'var(--uk-space-3)' }}><Heading level={own ? 1 : 2} size="lg">{item.name}</Heading></div>
-              {line ? <p style={{ margin: '-6px 0 0', fontSize: 'var(--uk-text-md)', color: 'var(--uk-color-text-muted)' }}>{line}</p> : null}
-              {rating ? (
-                <a href="#reviews" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, marginTop: 'var(--uk-space-3)', fontSize: 'var(--uk-text-sm)', color: 'var(--uk-color-ink)', textDecoration: 'none' }}>
-                  <Stars value={rating.average} />
-                  <span aria-hidden="true" style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>{`${average} ${t('shelf.reviews_short', { count: rating.count })}`}</span>
-                  <span className="uk-visually-hidden">{t('product.rating', { average, count: String(rating.count) })}</span>
-                </a>
-              ) : null}
-            </div>
-
-            {skin && skin.values.length ? (
-              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
-                <span style={{ marginRight: 4, fontSize: 11.5, fontWeight: 700, letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--uk-color-text-muted)' }}>{t('ingredients.suits')}</span>
-                {skin.values.map((v) => (
-                  <a
-                    key={v} href={`/products?filter_${encodeURIComponent(skin.id)}=${encodeURIComponent(v)}`}
-                    style={{ display: 'inline-flex', alignItems: 'center', minHeight: 32, padding: '0 12px', borderRadius: 'var(--uk-radius-pill)', background: 'var(--uk-color-accent-soft)', color: 'var(--uk-color-accent)', fontSize: 13.5, fontWeight: 600, textDecoration: 'none' }}
-                  >
-                    {v}
-                  </a>
-                ))}
-              </div>
-            ) : null}
-
-            <ProductForm product={item} labels={labels} primary={own} locale={site?.locale} purchaseDefault={p.purchase_default === 'subscribe' ? 'subscription' : 'standard'} />
-            {p.blocks}
-
-            {refund || ships ? (
-              <ul style={{ display: 'grid', gap: 10, margin: 0, padding: 'var(--uk-space-4) 0 0', borderTop: '1px solid var(--uk-color-line)', listStyle: 'none', fontSize: 'var(--uk-text-sm)', color: 'var(--uk-color-text-muted)' }}>
-                {ships ? (
-                  <li style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                    <span style={{ display: 'inline-grid', color: 'var(--uk-color-accent)' }}><Icon name="truck" size={18} /></span>
-                    {ships}
-                  </li>
-                ) : null}
-                {refund ? (
-                  <li style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                    <span style={{ display: 'inline-grid', color: 'var(--uk-color-accent)' }}><Icon name="return" size={18} /></span>
-                    <a href={refund.url} style={{ color: 'inherit', textUnderlineOffset: 3 }}>{refund.title}</a>
-                  </li>
-                ) : null}
-              </ul>
-            ) : null}
-
-            {p.pairs?.items?.length ? (
-              <div>
-                {t('product.pairs_with') ? <h2 style={{ margin: '0 0 var(--uk-space-3)', fontFamily: 'var(--uk-font-body)', fontSize: 11.5, fontWeight: 700, letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--uk-color-text-muted)' }}>{t('product.pairs_with')}</h2> : null}
-                <SellList list={p.pairs} labels={{ add: t('product.quick_add'), choose: t('product.choose'), was: t('product.was'), now: t('product.now'), sold_out: t('product.sold_out') }} />
-              </div>
-            ) : null}
-
-            {folds.length ? (
-              <div style={{ borderTop: '1px solid var(--uk-color-line)' }}>
-                {folds.map((f, i) => (
-                  <details key={`${f.title}-${i}`} className="uk-disclosure" open={i === 0 && p.open_first !== 'no'}>
-                    <summary>
-                      {f.title}
-                      <Icon name="chevron" size={18} />
-                    </summary>
-                    <div style={{ fontSize: 'var(--uk-text-sm)', lineHeight: 1.7 }}>
-                      {f.blocks.length ? <RichText value={f.blocks} /> : <p style={{ margin: 0, whiteSpace: 'pre-line' }}>{f.text}</p>}
-                    </div>
-                  </details>
-                ))}
-              </div>
-            ) : null}
-          </div>
+          <ProductInfo
+            product={item} primary={own} locale={site?.locale} pricesHidden={pricesHidden} blocks={p.blocks}
+            style={{ position: 'sticky', top: 'calc(var(--uk-header-sticky, 0px) + 24px)' }}
+          />
         </div>
       </Container>
     </section>

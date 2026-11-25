@@ -6,16 +6,88 @@
       "type": "product_showcase",
       "props": {
         "product": "current",
-        "skin_attribute": "Skin type",
-        "panel_attributes": "How to use, Ingredients",
-        "hide_photos": "before, after",
-        "show_quantity": "show",
-        "purchase_default": "one_time",
-        "pairs": { "from": "up_sells", "limit": 3 },
-        "facts": "show",
-        "open_first": "yes",
-        "details": []
-      }
+        "hide_photos": "before, after"
+      },
+      "blocks": [
+        {
+          "id": "product_breadcrumbs",
+          "type": "product_breadcrumbs",
+          "props": {}
+        },
+        {
+          "id": "product_title",
+          "type": "product_title",
+          "props": {}
+        },
+        {
+          "id": "product_benefit",
+          "type": "product_benefit",
+          "props": {}
+        },
+        {
+          "id": "review_stars",
+          "type": "review_stars",
+          "props": {}
+        },
+        {
+          "id": "skin_types",
+          "type": "skin_types",
+          "props": {
+            "attribute": "Skin type"
+          }
+        },
+        {
+          "id": "product_price",
+          "type": "product_price",
+          "props": {}
+        },
+        {
+          "id": "variant_picker",
+          "type": "variant_picker",
+          "props": {}
+        },
+        {
+          "id": "purchase_choice",
+          "type": "purchase_choice",
+          "props": {
+            "first": "one_time"
+          }
+        },
+        {
+          "id": "product_quantity",
+          "type": "product_quantity",
+          "props": {}
+        },
+        {
+          "id": "add_to_cart",
+          "type": "add_to_cart",
+          "props": {}
+        },
+        {
+          "id": "store_facts",
+          "type": "store_facts",
+          "props": {}
+        },
+        {
+          "id": "pairs_with",
+          "type": "pairs_with",
+          "props": {
+            "products": {
+              "from": "up_sells",
+              "limit": 3
+            }
+          }
+        },
+        {
+          "id": "product_panels",
+          "type": "product_panels",
+          "props": {
+            "attributes": "How to use, Ingredients",
+            "open_first": "yes",
+            "details": []
+          }
+        }
+      ]
     },
     {
       "id": "key-ingredients",
@@ -63,7 +135,10 @@
         "heading": "Complete your routine",
         "mode": "product",
         "product": "current",
-        "pairs": { "from": "cross_sells", "limit": 4 },
+        "pairs": {
+          "from": "cross_sells",
+          "limit": 4
+        },
         "first_products": null,
         "second_products": null,
         "total": "show",
@@ -85,7 +160,10 @@
       "props": {
         "heading": "You may also like",
         "link_label": "",
-        "products": { "from": "related", "limit": 8 },
+        "products": {
+          "from": "related",
+          "limit": 8
+        },
         "layout": "row",
         "columns": "4",
         "only": "all",
