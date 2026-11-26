@@ -1,4 +1,4 @@
-import { AppEmbed, Container, Heading, Icon, sectionColours } from 'ui-kit';
+import { AppEmbed, Container, Heading, sectionColours, Stars } from 'ui-kit';
 import type { ProductData, SiteInfo, Translate } from 'ui-kit';
 
 // Reviews come from a reviews app (Swell's storefront API doesn't expose native reviews): the rating the platform reads
@@ -20,6 +20,13 @@ export const schema = {
   ],
 } as const;
 
+// The summary's stars (the average to the nearest half): filled in the highlight color, the rest solid in the strong line color.
+export const styles = `
+& .rs-summary .uk-stars { gap: 3px; color: var(--uk-color-highlight); }
+& .rs-summary .uk-stars > svg { stroke: none; }
+& .rs-summary .uk-stars > svg[fill="none"], & .rs-summary .uk-star-half > g { fill: var(--uk-color-line-strong); }
+`;
+
 type Props = {
   t: Translate; site?: SiteInfo; product?: ProductData | null; heading?: string; app?: string; block?: string; anchor?: string; tone?: string;
   background_colour?: string; text_colour?: string; accent_colour?: string;
@@ -38,7 +45,6 @@ export default function ReviewsSlot(p: Props) {
   if (!rating && !widget) return null;
   const anchor = /^[A-Za-z][\w-]{0,40}$/.test(p.anchor ?? '') ? p.anchor : undefined;
   const average = rating ? Math.round(rating.average * 10) / 10 : 0;
-  const share = Math.max(0, Math.min(100, Math.round((average / 5) * 1000) / 10));
 
   return (
     <section id={anchor} style={{ padding: 'var(--uk-section-sm) 0', background: toneOf(p.tone), scrollMarginTop: 24, ...sectionColours(p) }}>
@@ -47,17 +53,12 @@ export default function ReviewsSlot(p: Props) {
           <div style={{ maxWidth: widget ? 320 : undefined, textAlign: widget ? 'left' : 'center' }}>
             <Heading level={2} size="lg">{p.heading || t('reviews.title')}</Heading>
             {rating ? (
-              <div style={{ display: 'grid', justifyItems: widget ? 'start' : 'center', gap: 'var(--uk-space-2)', marginTop: 'var(--uk-space-4)' }}>
+              <div className="rs-summary" style={{ display: 'grid', justifyItems: widget ? 'start' : 'center', gap: 'var(--uk-space-2)', marginTop: 'var(--uk-space-4)' }}>
                 <p style={{ display: 'flex', alignItems: 'baseline', gap: 10, margin: 0 }}>
                   <span style={{ fontFamily: 'var(--uk-font-heading)', fontSize: 'clamp(56px, 7vw, 76px)', lineHeight: 0.9, color: 'var(--uk-color-heading)' }}>{String(average)}</span>
                   <span style={{ fontSize: 'var(--uk-text-sm)', color: 'var(--uk-color-text-muted)' }}>{t('reviews.out_of')}</span>
                 </p>
-                <span aria-hidden="true" style={{ position: 'relative', display: 'inline-flex', color: 'var(--uk-color-line-strong)' }}>
-                  <span style={{ display: 'inline-flex', gap: 3 }}>{[0, 1, 2, 3, 4].map((i) => <Icon key={i} name="star" size={22} />)}</span>
-                  <span style={{ position: 'absolute', top: 0, left: 0, bottom: 0, width: `${share}%`, overflow: 'hidden', display: 'inline-flex', gap: 3, color: 'var(--uk-color-highlight)' }}>
-                    {[0, 1, 2, 3, 4].map((i) => <Icon key={i} name="star" size={22} />)}
-                  </span>
-                </span>
+                <Stars average={rating.average} size={22} />
                 <p style={{ margin: 0, fontSize: 'var(--uk-text-sm)', color: 'var(--uk-color-text-muted)' }}>{t('reviews.based_on', { count: rating.count })}</p>
               </div>
             ) : null}

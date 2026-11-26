@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { Container, Eyebrow, FilterForm, Heading, Icon, Image, Pagination, Price, QuickAdd, SearchBox, SortSelect, SwatchDot, safeUrl, sectionColours } from 'ui-kit';
+import { Container, Eyebrow, FilterForm, Heading, Icon, Image, Pagination, Price, QuickAdd, SearchBox, SortSelect, Stars, SwatchDot, safeUrl, sectionColours } from 'ui-kit';
 import type { ProductData, ProductList, SiteInfo, Translate } from 'ui-kit';
 
 // Products as a grid or one swiping row, with beauty cards: the photo (the second one on hover), badges for a sale, a sold
@@ -35,9 +35,13 @@ export const schema = {
 } as const;
 
 // Hover and focus states (theme section styles): on a fine pointer the card's quick add shows on hover or focus (always
-// shown on touch), the name underlines; chips and the filter button darken on hover; Swell's shade swatches as small dots.
+// shown on touch), the name underlines; chips and the filter button darken on hover; Swell's shade swatches as small dots;
+// a reviews app's stars (the average to the nearest half) filled in the highlight color, the rest solid in the strong line color.
 export const styles = `
 & .shelf-swatches .uk-swatch { width: 12px; height: 12px; margin: 0; vertical-align: 0; }
+& .shelf-rating .uk-stars { gap: 1px; color: var(--uk-color-highlight); }
+& .shelf-rating .uk-stars > svg { stroke: none; }
+& .shelf-rating .uk-stars > svg[fill="none"], & .shelf-rating .uk-star-half > g { fill: var(--uk-color-line-strong); }
 & .shelf-chip:hover { border-color: var(--uk-color-ink); }
 & .shelf-filter > summary:hover { background: var(--uk-color-muted-bg); }
 @media (hover: hover) and (pointer: fine) {
@@ -64,19 +68,6 @@ const attrOf = (p: ProductData, names: string[]) => (p.attributes ?? []).find((a
 const capital = (s: string) => s.replace(/(^|\s)(\p{L})/gu, (_m: string, sp: string, c: string) => sp + c.toUpperCase());
 // A list link that brings the shopper back to this list (its own anchor), without any fragment it had.
 const back = (href: string, anchor: string) => `${href.replace(/#.*$/, '')}#${anchor}`;
-
-// Five stars, the average's share of them filled (a reviews app's rating); the words come beside it.
-function Stars({ value, size }: { value: number; size: number }) {
-  const share = Math.max(0, Math.min(100, Math.round((value / 5) * 1000) / 10));
-  return (
-    <span aria-hidden="true" style={{ position: 'relative', display: 'inline-flex', flex: 'none', color: 'var(--uk-color-line-strong)' }}>
-      <span style={{ display: 'inline-flex', gap: 1 }}>{[0, 1, 2, 3, 4].map((i) => <Icon key={i} name="star" size={size} />)}</span>
-      <span style={{ position: 'absolute', top: 0, left: 0, bottom: 0, width: `${share}%`, overflow: 'hidden', display: 'inline-flex', gap: 1, color: 'var(--uk-color-highlight)' }}>
-        {[0, 1, 2, 3, 4].map((i) => <Icon key={i} name="star" size={size} />)}
-      </span>
-    </span>
-  );
-}
 
 function Badge({ tone, text }: { tone: 'plain' | 'sale' | 'tag'; text: string }) {
   return (
@@ -153,8 +144,8 @@ function Card({ p, t, o, level, sizes, priority }: { p: ProductData; t: Translat
           <CardName level={level} name={p.name} />
           {line ? <p style={{ margin: 0, fontSize: 13, lineHeight: 1.4, color: 'var(--uk-color-text-muted)' }}>{line}</p> : null}
           {rating ? (
-            <p style={{ display: 'flex', alignItems: 'center', gap: 6, margin: 0, fontSize: 12.5, color: 'var(--uk-color-text-muted)' }}>
-              <Stars value={rating.average} size={13} />
+            <p className="shelf-rating" style={{ display: 'flex', alignItems: 'center', gap: 6, margin: 0, fontSize: 12.5, color: 'var(--uk-color-text-muted)' }}>
+              <Stars average={rating.average} size={13} />
               <span aria-hidden="true">{`${average} ${t('shelf.reviews_short', { count: rating.count })}`}</span>
               <span className="uk-visually-hidden">{t('product.rating', { average, count: String(rating.count) })}</span>
             </p>
@@ -230,8 +221,8 @@ function Feature({ p, t, o, level }: { p: ProductData; t: Translate; o: CardOpti
           : <h2 style={{ margin: 0, fontFamily: 'var(--uk-font-heading)', fontWeight: 'var(--uk-font-heading-weight, 400)', fontSize: 'var(--uk-heading-md)', lineHeight: 1.05, color: 'var(--uk-color-heading)' }}><a href={p.url} style={{ color: 'inherit', textDecoration: 'none' }}>{p.name}</a></h2>}
         {line ? <p style={{ margin: 0, color: 'var(--uk-color-text-muted)' }}>{line}</p> : null}
         {rating ? (
-          <p style={{ display: 'flex', alignItems: 'center', gap: 6, margin: 0, fontSize: 'var(--uk-text-sm)', color: 'var(--uk-color-text-muted)' }}>
-            <Stars value={rating.average} size={15} />
+          <p className="shelf-rating" style={{ display: 'flex', alignItems: 'center', gap: 6, margin: 0, fontSize: 'var(--uk-text-sm)', color: 'var(--uk-color-text-muted)' }}>
+            <Stars average={rating.average} size={15} />
             <span aria-hidden="true">{`${average} ${t('shelf.reviews_short', { count: rating.count })}`}</span>
             <span className="uk-visually-hidden">{t('product.rating', { average, count: String(rating.count) })}</span>
           </p>

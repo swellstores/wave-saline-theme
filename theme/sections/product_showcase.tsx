@@ -59,12 +59,16 @@ export const schema = {
 
 // The gallery's thumbnails outline on hover, the folding panels' titles take the accent on hover (theme section styles).
 // The benefit line and the stars join the heading (ProductInfo heading): the benefit right under the name, the stars a
-// little lower, as before blocks.
+// little lower, as before blocks. The stars: filled ones in the highlight color, the rest (and a half star's other half)
+// solid in the strong line color.
 export const styles = `
 & a[data-site-photo]:hover { box-shadow: inset 0 0 0 2px var(--uk-color-line-strong); }
 & .uk-disclosure > summary:hover { color: var(--uk-color-accent); }
 & [data-block-type="product_title"] .uk-heading { font-size: var(--uk-heading-lg); margin-bottom: 0; }
 & .uk-product-head > [data-block-type="review_stars"]:not(:empty):not(:first-child) { display: grid; margin-top: var(--uk-space-3); }
+& [data-block-type="review_stars"] .uk-stars { gap: 2px; color: var(--uk-color-highlight); }
+& [data-block-type="review_stars"] .uk-stars > svg { stroke: none; }
+& [data-block-type="review_stars"] .uk-stars > svg[fill="none"], & [data-block-type="review_stars"] .uk-star-half > g { fill: var(--uk-color-line-strong); }
 & .uk-pairs-heading { font-family: var(--uk-font-body); font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--uk-color-text-muted); }
 `;
 
