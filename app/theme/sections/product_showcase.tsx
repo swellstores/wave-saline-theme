@@ -63,7 +63,7 @@ export const schema = {
 export const styles = `
 & a[data-site-photo]:hover { box-shadow: inset 0 0 0 2px var(--uk-color-line-strong); }
 & .uk-disclosure > summary:hover { color: var(--uk-color-accent); }
-& [data-block-type="product_title"] .uk-heading { font-size: var(--uk-heading-lg); margin-bottom: 0 !important; }
+& [data-block-type="product_title"] .uk-heading { font-size: var(--uk-heading-lg); margin-bottom: 0; }
 & .uk-product-head > [data-block-type="review_stars"]:not(:empty):not(:first-child) { display: grid; margin-top: var(--uk-space-3); }
 & .uk-pairs-heading { font-family: var(--uk-font-body); font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--uk-color-text-muted); }
 `;
