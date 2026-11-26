@@ -1,4 +1,4 @@
-import { Button, Container, Eyebrow, Heading, Icon, Image, Price, sectionColours, Stars } from 'ui-kit';
+import { Button, CardRating, Container, Eyebrow, Heading, Icon, Image, Price, sectionColours } from 'ui-kit';
 import type { ImageData, ProductList, SiteInfo, Translate } from 'ui-kit';
 
 // The home page's opening: the merchant's headline, text and two links beside a photo in an arch (or under the words,
@@ -34,6 +34,12 @@ type Props = {
   layout?: string; shape?: string; spotlight_label?: string; tone?: string; background_colour?: string; text_colour?: string; accent_colour?: string;
 };
 
+// The spotlight card's stars (ui-kit CardRating) on the price's line, beside it
+export const styles = `
+& .uk-card-rating { display: inline-flex; gap: 4px; margin: 0 0 0 8px; vertical-align: middle; font-size: 12px; line-height: inherit; color: inherit; }
+& .uk-card-rating .uk-stars svg { width: 12px; height: 12px; }
+`;
+
 const toneOf = (tone?: string) => (tone === 'page' ? undefined : tone === 'sea' ? 'var(--uk-color-accent-soft)' : tone === 'white' ? 'var(--uk-color-surface)' : 'var(--uk-color-muted-bg)');
 
 export default function SpotlightHero(p: Props) {
@@ -42,7 +48,7 @@ export default function SpotlightHero(p: Props) {
   const featured = p.spotlight && Array.isArray(p.spotlight.items) ? p.spotlight.items.find((x) => x && typeof x.id === 'string') ?? null : null;
   const arch = p.shape !== 'rounded';
   const heading = p.heading || site?.store?.name || '';
-  const rating = site?.theme_settings?.card_rating !== false && featured?.rating && featured.rating.count > 0 ? featured.rating : null;
+  const stars = site?.theme_settings?.card_rating !== false;
   const card = featured ? (
     <a href={featured.url} style={{ position: 'absolute', left: 'clamp(10px, 3%, 20px)', right: 'clamp(10px, 3%, 20px)', bottom: 'clamp(10px, 3%, 20px)', zIndex: 1, display: 'grid', gridTemplateColumns: '56px minmax(0, 1fr) auto', gap: 14, alignItems: 'center', maxWidth: 360, padding: 10, borderRadius: 'var(--uk-radius-md)', background: 'var(--uk-color-surface)', color: 'var(--uk-color-ink)', textDecoration: 'none', boxShadow: '0 18px 40px color-mix(in srgb, var(--uk-color-ink) 16%, transparent)' }}>
       <span className="uk-media" style={{ width: 56, aspectRatio: '1 / 1', borderRadius: 'var(--uk-radius-sm)' }}>
@@ -53,13 +59,7 @@ export default function SpotlightHero(p: Props) {
         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: 600, fontSize: 'var(--uk-text-sm)' }}>{featured.name}</span>
         <span style={{ fontSize: 13, color: 'var(--uk-color-text-muted)' }}>
           <Price price={featured.price} compare={featured.compare_at} labels={{ was: t('product.was'), now: t('product.now') }} />
-          {rating ? (
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, marginLeft: 8, verticalAlign: 'middle', fontSize: 12 }}>
-              <Stars average={rating.average} size={12} />
-              <span aria-hidden="true">{`(${rating.count})`}</span>
-              <span className="uk-visually-hidden">{t('product.rated', { average: rating.average, count: rating.count })}</span>
-            </span>
-          ) : null}
+          {stars ? <CardRating rating={featured.rating} label={(average, count) => t('product.rated', { average, count })} /> : null}
         </span>
       </span>
       <span style={{ display: 'grid', placeItems: 'center', width: 36, height: 36, borderRadius: 999, background: 'var(--uk-color-accent)', color: 'var(--uk-color-on-accent)' }}>

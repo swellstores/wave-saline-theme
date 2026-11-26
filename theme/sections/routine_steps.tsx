@@ -1,4 +1,4 @@
-import { Container, Eyebrow, Heading, Icon, Image, Price, QuickAdd, sectionColours, Stars } from 'ui-kit';
+import { CardRating, Container, Eyebrow, Heading, Icon, Image, Price, QuickAdd, sectionColours } from 'ui-kit';
 import type { ProductData, ProductList, SiteInfo, Translate } from 'ui-kit';
 
 // Routines as numbered steps: a morning and an evening routine side by side (or one), or, on a product page, the product
@@ -49,6 +49,12 @@ type Props = {
 };
 type Step = { p: ProductData; label: string; here: boolean };
 type Routine = { key: string; label: string; steps: Step[]; icon: 'sun' | 'moon' | 'none' };
+
+// A step's stars (ui-kit CardRating), small and tight under the name
+export const styles = `
+& .uk-card-rating { margin: 0; font-size: 12.5px; line-height: inherit; }
+& .uk-card-rating .uk-stars svg { width: 13px; height: 13px; }
+`;
 
 const toneOf = (tone?: string) => (tone === 'blush' ? 'var(--uk-color-muted-bg)' : tone === 'sea' ? 'var(--uk-color-accent-soft)' : tone === 'white' ? 'var(--uk-color-surface)' : undefined);
 const words = (s: string | undefined): string[] => (s ?? '').split(',').map((w) => w.trim()).filter(Boolean);
@@ -107,7 +113,6 @@ function Glyph({ name }: { name: 'sun' | 'moon' }) {
 
 function StepRow({ s, i, t, stars }: { s: Step; i: number; t: Translate; stars: boolean }) {
   const number = String(i + 1).padStart(2, '0');
-  const rating = stars && s.p.rating && s.p.rating.count > 0 ? s.p.rating : null;
   return (
     <li style={{ display: 'grid', gridTemplateColumns: '36px 64px minmax(0, 1fr)', gap: 'var(--uk-space-4)', alignItems: 'center', padding: 'var(--uk-space-4) 0', borderTop: i ? '1px solid var(--uk-color-line)' : '0' }}>
       <span aria-hidden="true" style={{ fontFamily: 'var(--uk-font-heading)', fontSize: 30, lineHeight: 1, color: 'var(--uk-color-accent)' }}>{number}</span>
@@ -120,13 +125,7 @@ function StepRow({ s, i, t, stars }: { s: Step; i: number; t: Translate; stars: 
           {s.label || t('routine.step', { number: i + 1 })}
         </p>
         <p style={{ margin: 0, fontWeight: 600, lineHeight: 1.35 }}><a href={s.p.url} style={{ color: 'var(--uk-color-ink)', textDecoration: 'none' }}>{s.p.name}</a></p>
-        {rating ? (
-          <p style={{ display: 'flex', alignItems: 'center', gap: 6, margin: 0, fontSize: 12.5, color: 'var(--uk-color-text-muted)' }}>
-            <Stars average={rating.average} size={13} />
-            <span aria-hidden="true">{`(${rating.count})`}</span>
-            <span className="uk-visually-hidden">{t('product.rated', { average: rating.average, count: rating.count })}</span>
-          </p>
-        ) : null}
+        {stars ? <CardRating rating={s.p.rating} label={(average, count) => t('product.rated', { average, count })} /> : null}
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--uk-space-2) var(--uk-space-3)', fontSize: 'var(--uk-text-sm)' }}>
           <Price price={s.p.price} compare={s.p.compare_at} labels={{ was: t('product.was'), now: t('product.now') }} />
           {s.here ? (
