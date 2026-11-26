@@ -46,17 +46,26 @@ export const schema = {
       { type: 'product_panels', props: { attributes: 'How to use, Ingredients', open_first: 'yes', details: [] } },
     ],
     required: ['add_to_cart'],
+    migrate: [
+      { block: 'skin_types', props: { attribute: 'skin_attribute' } },
+      { block: 'product_quantity', when: { show_quantity: 'hide' }, hide: true },
+      { block: 'purchase_choice', props: { first: 'purchase_default' } },
+      { block: 'store_facts', when: { facts: 'hide' }, hide: true },
+      { block: 'pairs_with', props: { products: 'pairs' } },
+      { block: 'product_panels', props: { attributes: 'panel_attributes', open_first: 'open_first', details: 'details' } },
+    ],
   },
 } as const;
 
 // The gallery's thumbnails outline on hover, the folding panels' titles take the accent on hover (theme section styles).
+// The benefit line and the stars join the heading (ProductInfo heading): the benefit right under the name, the stars a
+// little lower, as before blocks.
 export const styles = `
 & a[data-site-photo]:hover { box-shadow: inset 0 0 0 2px var(--uk-color-line-strong); }
 & .uk-disclosure > summary:hover { color: var(--uk-color-accent); }
-& [data-block-type="product_title"] .uk-heading { font-size: var(--uk-heading-lg); }
-& .uk-product-info > div:not([data-block]) + [data-block-type="product_benefit"] { margin-top: calc(-1 * var(--uk-space-5)); }
-& .uk-product-info > div:not([data-block]) + [data-block-type="review_stars"], & [data-block-type="product_benefit"] + [data-block-type="review_stars"] { margin-top: calc(var(--uk-space-3) - var(--uk-space-5)); }
-& [data-block-type="pairs_with"] h2 { font-family: var(--uk-font-body); font-size: 11.5px !important; font-weight: 700 !important; letter-spacing: .14em; text-transform: uppercase; color: var(--uk-color-text-muted) !important; }
+& [data-block-type="product_title"] .uk-heading { font-size: var(--uk-heading-lg); margin-bottom: 0 !important; }
+& .uk-product-head > [data-block-type="review_stars"]:not(:empty):not(:first-child) { display: grid; margin-top: var(--uk-space-3); }
+& .uk-pairs-heading { font-family: var(--uk-font-body); font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--uk-color-text-muted); }
 `;
 
 type Props = { blocks?: ReactElement[]; t: Translate; site?: SiteInfo; product?: ProductData | null; hide_photos?: string };
@@ -97,7 +106,7 @@ export default function ProductShowcase(p: Props) {
           </div>
 
           <ProductInfo
-            product={item} primary={own} locale={site?.locale} pricesHidden={pricesHidden} blocks={p.blocks}
+            product={item} primary={own} locale={site?.locale} pricesHidden={pricesHidden} blocks={p.blocks} heading={['product_benefit', 'review_stars']}
             style={{ position: 'sticky', top: 'calc(var(--uk-header-sticky, 0px) + 24px)' }}
           />
         </div>

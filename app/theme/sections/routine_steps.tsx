@@ -1,4 +1,4 @@
-import { Container, Eyebrow, Heading, Icon, Image, Price, QuickAdd, sectionColours } from 'ui-kit';
+import { Container, Eyebrow, Heading, Icon, Image, Price, QuickAdd, sectionColours, Stars } from 'ui-kit';
 import type { ProductData, ProductList, SiteInfo, Translate } from 'ui-kit';
 
 // Routines as numbered steps: a morning and an evening routine side by side (or one), or, on a product page, the product
@@ -6,7 +6,8 @@ import type { ProductData, ProductList, SiteInfo, Translate } from 'ui-kit';
 // the one typed here for its place, else its own attribute (default "Routine step": Cleanse, Treat...), and steps named by
 // that attribute are put in the step order. With no second list picked, the first list splits by another attribute
 // (default "Routine time": AM, PM or Both), so morning and evening routines build themselves from product data. Each
-// step has its photo, name, price and a quick add; the routine's total is Swell's prices added up (shown only when every
+// step has its photo, name, a reviews app's stars under the name (with the Star rating theme setting on, as on the
+// shelves' cards), price and a quick add; the routine's total is Swell's prices added up (shown only when every
 // step has a price in one currency). A native bundle product can be offered as the whole routine. Nothing when a routine
 // has fewer than two steps.
 export const schema = {
@@ -104,8 +105,9 @@ function Glyph({ name }: { name: 'sun' | 'moon' }) {
   );
 }
 
-function StepRow({ s, i, t }: { s: Step; i: number; t: Translate }) {
+function StepRow({ s, i, t, stars }: { s: Step; i: number; t: Translate; stars: boolean }) {
   const number = String(i + 1).padStart(2, '0');
+  const rating = stars && s.p.rating && s.p.rating.count > 0 ? s.p.rating : null;
   return (
     <li style={{ display: 'grid', gridTemplateColumns: '36px 64px minmax(0, 1fr)', gap: 'var(--uk-space-4)', alignItems: 'center', padding: 'var(--uk-space-4) 0', borderTop: i ? '1px solid var(--uk-color-line)' : '0' }}>
       <span aria-hidden="true" style={{ fontFamily: 'var(--uk-font-heading)', fontSize: 30, lineHeight: 1, color: 'var(--uk-color-accent)' }}>{number}</span>
@@ -118,6 +120,13 @@ function StepRow({ s, i, t }: { s: Step; i: number; t: Translate }) {
           {s.label || t('routine.step', { number: i + 1 })}
         </p>
         <p style={{ margin: 0, fontWeight: 600, lineHeight: 1.35 }}><a href={s.p.url} style={{ color: 'var(--uk-color-ink)', textDecoration: 'none' }}>{s.p.name}</a></p>
+        {rating ? (
+          <p style={{ display: 'flex', alignItems: 'center', gap: 6, margin: 0, fontSize: 12.5, color: 'var(--uk-color-text-muted)' }}>
+            <Stars average={rating.average} size={13} />
+            <span aria-hidden="true">{`(${rating.count})`}</span>
+            <span className="uk-visually-hidden">{t('product.rated', { average: rating.average, count: rating.count })}</span>
+          </p>
+        ) : null}
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--uk-space-2) var(--uk-space-3)', fontSize: 'var(--uk-text-sm)' }}>
           <Price price={s.p.price} compare={s.p.compare_at} labels={{ was: t('product.was'), now: t('product.now') }} />
           {s.here ? (
@@ -135,6 +144,7 @@ function StepRow({ s, i, t }: { s: Step; i: number; t: Translate }) {
 
 export default function RoutineSteps(p: Props) {
   const { t, site } = p;
+  const stars = site?.theme_settings?.card_rating !== false;
   const attr = lower(words(p.step_attribute));
   const order = lower(words(p.step_order));
   const only = p.only_steps === 'yes';
@@ -193,7 +203,7 @@ export default function RoutineSteps(p: Props) {
                     </div>
                   ) : null}
                   <ol style={{ margin: 0, padding: 0, listStyle: 'none' }}>
-                    {r.steps.map((s, i) => <StepRow key={`${s.p.id}-${i}`} s={s} i={i} t={t} />)}
+                    {r.steps.map((s, i) => <StepRow key={`${s.p.id}-${i}`} s={s} i={i} t={t} stars={stars} />)}
                   </ol>
                   {total ? (
                     <p style={{ display: 'flex', justifyContent: 'space-between', gap: 'var(--uk-space-3)', margin: 'var(--uk-space-2) 0 0', paddingTop: 'var(--uk-space-4)', borderTop: '1px solid var(--uk-color-line-strong)', fontSize: 'var(--uk-text-sm)', fontWeight: 600 }}>
