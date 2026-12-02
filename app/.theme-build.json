@@ -59,7 +59,7 @@
     "theme/sections/cart_summary.tsx": "5b49f3192002ca8361de13ca6ccbf13ba0365624cca60b3f603b1c11e55945d1",
     "theme/sections/category_arches.tsx": "3bd34aa46656c627b60c1da27a7116cb18876004483019128255f3b7760dba01",
     "theme/sections/collection_filters.tsx": "8ed401bef436ef937e1d26125bc7e83652293e6b6a433752db1ca139bdccb481",
-    "theme/sections/collection_header.tsx": "d2bd8032562be2d16b3bd6854657476ff0b083d788cbc4f2d079b7ec53f51450",
+    "theme/sections/collection_header.tsx": "a3dff80ba7b6260d7bcaf2caedcd190517f5254cf0414bdcb19c96b53848d2ef",
     "theme/sections/collection_list.tsx": "363559bd63dfea3148c411d7ae7d8ccf3e7941a6196101e88721d277eff8930c",
     "theme/sections/contact_details.tsx": "80e41eb31d7de4d1511dca9de937d5e7baa24cd4b03bef4729dab54b7b959cbb",
     "theme/sections/contact_form.tsx": "a1929113f8fc7e12e1750ad15f2aef9069f7a2f7451197696670726a96bb7260",
