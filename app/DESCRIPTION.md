@@ -17,3 +17,5 @@ Saline is a theme for skincare, makeup, hair and body brands whose shoppers ask 
 **Light and accessible.** Pages render on the server, and the quiz, filters, quick add and panels are plain links and forms that work without scripts. Images keep their space, every text color meets AA contrast, and screen readers hear ratings and routine steps in full.
 
 **Good to know.** The signature features need a few product attributes (Skin type and Concern set as filterable, Key ingredients, Routine step and time, Benefit, Size) and a glossary page; each section stays hidden until its data exists. Quiz answers are typed in and must match your attribute values. Star ratings and reviews need a reviews app. Before and after pairs sit side by side, without a drag slider. Subscribe-and-save cards link to the product to choose a plan. There is no image zoom, product video, quick view, sticky add-to-cart bar, wishlist or swatch filters yet, and the fonts cover Western European letters for now.
+
+**Free and open source.** Saline costs nothing to install, customize or publish, and its source is open under the MIT license.
