@@ -13,13 +13,13 @@ export const schema = {
     { id: 'eyebrow', type: 'text', label: 'Eyebrow', default: 'Skin quiz' },
     { id: 'heading', type: 'text', label: 'Heading', default: 'Find your match in two questions' },
     { id: 'intro', type: 'textarea', label: 'Intro', default: 'Tell us about your skin and we\'ll show you the products made for it.' },
-    { id: 'anchor', type: 'text', label: 'Anchor (a link to #this-name opens the quiz)', default: 'skin-quiz' },
+    { id: 'anchor', type: 'text', label: 'Anchor', help: 'A link to #this-name opens the quiz.', default: 'skin-quiz' },
     {
       id: 'questions', type: 'list', label: 'Questions', max: 4,
       item: [
         { id: 'question', type: 'text', label: 'Question' },
-        { id: 'filter', type: 'text', label: 'Filter id (the attribute\'s id, e.g. skin_type)' },
-        { id: 'answers', type: 'text', label: 'Answers (the attribute\'s values, comma-separated)' },
+        { id: 'filter', type: 'text', label: 'Filter id', help: 'The attribute\'s id. For example, skin_type.' },
+        { id: 'answers', type: 'text', label: 'Answers', help: 'The attribute\'s values. Separate them with commas.' },
         { id: 'choose', type: 'select', label: 'Answers to pick', options: ['one', 'several'], default: 'one' },
       ],
       default: [
@@ -27,7 +27,7 @@ export const schema = {
         { question: 'What would you like to work on?', filter: 'concern', answers: 'Dryness, Breakouts, Dullness, Fine lines, Redness', choose: 'several' },
       ],
     },
-    { id: 'image', type: 'image', label: 'Image (band layout)' },
+    { id: 'image', type: 'image', label: 'Image', help: 'For the band layout.' },
     { id: 'layout', type: 'select', label: 'Layout', options: ['band', 'page'], default: 'band' },
     { id: 'tone', type: 'select', label: 'Background', options: ['blush', 'page', 'sea', 'white'], default: 'blush' },
     { id: 'background_colour', type: 'color', label: 'Background color' },

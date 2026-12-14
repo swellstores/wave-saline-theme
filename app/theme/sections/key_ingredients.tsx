@@ -16,7 +16,7 @@ export const schema = {
     { id: 'intro', type: 'textarea', label: 'Intro' },
     { id: 'attribute', type: 'text', label: 'Key ingredients attribute', default: 'Key ingredients' },
     { id: 'glossary', type: 'content_page', label: 'Ingredient glossary page' },
-    { id: 'concern_attribute', type: 'text', label: 'Concerns attribute (shown as links)', default: 'Concern' },
+    { id: 'concern_attribute', type: 'text', label: 'Concerns attribute', help: 'Shown as links.', default: 'Concern' },
     { id: 'free_from_attribute', type: 'text', label: 'Free-from attribute', default: 'Free from' },
     { id: 'tone', type: 'select', label: 'Background', options: ['blush', 'page', 'sea', 'white'], default: 'blush' },
     { id: 'background_colour', type: 'color', label: 'Background color' },

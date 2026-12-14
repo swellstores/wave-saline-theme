@@ -17,7 +17,7 @@ export const schema = {
   label: 'Product showcase',
   fields: [
     { id: 'product', type: 'product', label: 'Product', default: 'current' },
-    { id: 'hide_photos', type: 'text', label: 'Photo captions left out of the gallery (comma-separated)', default: 'before, after' },
+    { id: 'hide_photos', type: 'text', label: 'Photo captions left out of the gallery', help: 'Separate captions with commas.', default: 'before, after' },
     { id: 'skin_attribute', type: 'text', label: 'Skin type attribute (shown as links)', retired: true },
     { id: 'panel_attributes', type: 'text', label: 'Attributes shown as folding panels (comma-separated)', retired: true },
     { id: 'show_quantity', type: 'select', label: 'Quantity box', options: ['show', 'hide'], retired: true },

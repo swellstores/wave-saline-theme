@@ -13,8 +13,8 @@ export const schema = {
       id: 'quotes', type: 'list', label: 'Quotes', max: 6,
       item: [
         { id: 'quote', type: 'textarea', label: 'Quote' },
-        { id: 'source', type: 'text', label: 'Source (a publication or a name)' },
-        { id: 'logo', type: 'image', label: 'Logo (in place of the name)' },
+        { id: 'source', type: 'text', label: 'Source', help: 'A publication or a name.' },
+        { id: 'logo', type: 'image', label: 'Logo', help: 'Shown in place of the name.' },
         { id: 'href', type: 'url', label: 'Link to the article' },
       ],
       default: [],

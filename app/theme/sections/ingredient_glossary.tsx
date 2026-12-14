@@ -13,7 +13,7 @@ export const schema = {
     { id: 'page', type: 'content_page', label: 'Page', default: 'current' },
     { id: 'letters', type: 'select', label: 'A to Z index', options: ['show', 'hide'], default: 'show' },
     { id: 'shop_link', type: 'select', label: 'Link to the products with each ingredient', options: ['show', 'hide'], default: 'show' },
-    { id: 'filter_id', type: 'text', label: 'Key ingredients filter id (empty: search instead)' },
+    { id: 'filter_id', type: 'text', label: 'Key ingredients filter id', help: 'Leave empty to search instead.' },
   ],
 } as const;
 

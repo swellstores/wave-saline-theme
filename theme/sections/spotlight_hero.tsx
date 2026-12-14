@@ -19,7 +19,7 @@ export const schema = {
     { id: 'image', type: 'image', label: 'Image' },
     { id: 'layout', type: 'select', label: 'Layout', options: ['split', 'overlay'], default: 'split' },
     { id: 'shape', type: 'select', label: 'Image shape', options: ['arch', 'rounded'], default: 'arch' },
-    { id: 'spotlight', type: 'product_list', label: 'Featured product (the first of this list)', max: 1, default: { from: 'all', sort: 'best_selling', limit: 1 } },
+    { id: 'spotlight', type: 'product_list', label: 'Featured product', help: 'Uses the first product of this list.', max: 1, default: { from: 'all', sort: 'best_selling', limit: 1 } },
     { id: 'spotlight_label', type: 'text', label: 'Featured product label', default: 'Best seller' },
     { id: 'tone', type: 'select', label: 'Background', options: ['blush', 'page', 'sea', 'white'], default: 'blush' },
     { id: 'background_colour', type: 'color', label: 'Background color' },

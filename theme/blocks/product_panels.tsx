@@ -8,10 +8,10 @@ export const schema = {
   label: 'Description panels',
   icon: 'list',
   fields: [
-    { id: 'attributes', type: 'text', label: 'Attributes shown as folding panels (comma-separated)', default: 'How to use, Ingredients' },
+    { id: 'attributes', type: 'text', label: 'Attributes shown as folding panels', help: 'Separate names with commas.', default: 'How to use, Ingredients' },
     { id: 'open_first', type: 'select', label: 'First panel open', options: ['yes', 'no'], default: 'yes' },
     {
-      id: 'details', type: 'list', label: 'Panels on every product (put product facts in its description)', max: 4,
+      id: 'details', type: 'list', label: 'Panels on every product', help: 'Put product facts in the product description.', max: 4,
       item: [
         { id: 'title', type: 'text', label: 'Title' },
         { id: 'body', type: 'textarea', label: 'Text' },

@@ -8,7 +8,7 @@ export const schema = {
   label: 'Purchase options',
   icon: 'calendar',
   fields: [
-    { id: 'first', type: 'select', label: 'Chosen first (when sold once and by subscription)', options: ['one_time', 'subscribe'], default: 'one_time' },
+    { id: 'first', type: 'select', label: 'Chosen first', help: 'Applies when a product is sold both once and by subscription.', options: ['one_time', 'subscribe'], default: 'one_time' },
   ],
 } as const;
 

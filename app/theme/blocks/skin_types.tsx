@@ -7,7 +7,7 @@ export const schema = {
   label: 'Skin types',
   icon: 'tag',
   fields: [
-    { id: 'attribute', type: 'text', label: 'Skin type attribute (shown as links)', default: 'Skin type' },
+    { id: 'attribute', type: 'text', label: 'Skin type attribute', help: 'Shown as links.', default: 'Skin type' },
   ],
 } as const;
 

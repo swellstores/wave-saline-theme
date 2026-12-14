@@ -8,14 +8,14 @@ import type { ImageData, ProductData, SiteInfo, Translate } from 'ui-kit';
 export const schema = {
   label: 'Before and after',
   fields: [
-    { id: 'product', type: 'product', label: 'Product (its photos captioned before and after)', default: 'current' },
+    { id: 'product', type: 'product', label: 'Product', help: 'Uses its photos captioned before and after.', default: 'current' },
     { id: 'eyebrow', type: 'text', label: 'Eyebrow' },
     { id: 'heading', type: 'text', label: 'Heading', default: 'Before and after' },
     { id: 'text', type: 'textarea', label: 'Text' },
     { id: 'before_word', type: 'text', label: 'Caption word of a before photo', default: 'before' },
     { id: 'after_word', type: 'text', label: 'Caption word of an after photo', default: 'after' },
     {
-      id: 'pairs', type: 'list', label: 'Photo pairs (in place of the product\'s)', max: 4,
+      id: 'pairs', type: 'list', label: 'Photo pairs', help: 'Shown in place of the product\'s own photos.', max: 4,
       item: [
         { id: 'before', type: 'image', label: 'Before' },
         { id: 'after', type: 'image', label: 'After' },
