@@ -17,3 +17,7 @@ Whole category descriptions, a tidier search page, and returns from the order pa
 - **Products you no longer sell.** A section that shows one product keeps its layout when that product is gone.
 - **Slideshows, videos and text.** A slideshow with the Banner height grows on a phone, so its words and buttons are never cut off. Line breaks you type in an FAQ answer, the footer or the newsletter show on your store. Upright videos sit side by side in one row.
 - **Orders and subscriptions.** An order shows what gift cards and account credit paid and what was refunded, and a free trial shows in the cart and on orders. The theme no longer says shoppers can pause from their account, which a store allows in its subscription settings.
+- **Countdown.** A new section counts down to a day and time, on any page and on the password page.
+- **Cart.** On a computer, the order summary sits beside the products and stays in view. A line says why its quantity changed, such as "Only 3 left".
+- **Volume prices.** Add the new Volume prices block to the product page to show a row for each quantity's price.
+- **Subscriptions.** A customer can skip the next order, keep a subscription they canceled while it still runs, and open Swell's customer portal when a payment is past due or waits for them. Skipping needs both Allow skipping the next delivery and Allow pausing indefinitely in your store's subscription settings.
