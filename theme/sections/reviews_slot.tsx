@@ -22,7 +22,7 @@ export const schema = {
 
 // The summary's stars (the average to the nearest half): filled in the highlight color, the rest solid in the strong line color.
 export const styles = `
-& .rs-summary .uk-stars { gap: 3px; color: var(--uk-color-highlight); }
+& .rs-summary .uk-stars { gap: 3px; color: var(--uk-color-rating, var(--uk-color-highlight)); }
 & .rs-summary .uk-stars > svg { stroke: none; }
 & .rs-summary .uk-stars > svg[fill="none"], & .rs-summary .uk-star-half > g { fill: var(--uk-color-line-strong); }
 `;

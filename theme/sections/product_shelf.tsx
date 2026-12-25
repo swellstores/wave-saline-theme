@@ -39,7 +39,7 @@ export const schema = {
 // a reviews app's stars (the average to the nearest half) filled in the highlight color, the rest solid in the strong line color.
 export const styles = `
 & .shelf-swatches .uk-swatch { width: 12px; height: 12px; margin: 0; vertical-align: 0; }
-& .shelf-rating .uk-stars { gap: 1px; color: var(--uk-color-highlight); }
+& .shelf-rating .uk-stars { gap: 1px; color: var(--uk-color-rating, var(--uk-color-highlight)); }
 & .shelf-rating .uk-stars > svg { stroke: none; }
 & .shelf-rating .uk-stars > svg[fill="none"], & .shelf-rating .uk-star-half > g { fill: var(--uk-color-line-strong); }
 & .shelf-chip:hover { border-color: var(--uk-color-ink); }
@@ -302,7 +302,7 @@ export default function ProductShelf(props: Props) {
   const showSort = main && props.show_sort !== 'hide' && (list.items.length > 0 || !search);
 
   return (
-    <section id={anchor} style={{ padding: main ? 'var(--uk-space-5) 0 var(--uk-section-sm)' : 'var(--uk-section-sm) 0', background: toneOf(props.tone), ...sectionColours(props) }}>
+    <section id={anchor} style={{ overflowWrap: 'anywhere', padding: main ? 'var(--uk-space-5) 0 var(--uk-section-sm)' : 'var(--uk-section-sm) 0', background: toneOf(props.tone), ...sectionColours(props) }}>
       <Container>
         {search ? (
           <div style={{ maxWidth: 720, margin: '0 0 var(--uk-space-6)' }}>
@@ -312,7 +312,7 @@ export default function ProductShelf(props: Props) {
         ) : null}
         {props.eyebrow || props.heading || props.intro || (nav.link && props.link_label) ? (
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: 'var(--uk-space-3) var(--uk-space-6)', marginBottom: 'var(--uk-space-6)' }}>
-            <div style={{ maxWidth: 640 }}>
+            <div style={{ maxWidth: 640, minWidth: 0 }}>
               {props.eyebrow ? <Eyebrow>{props.eyebrow}</Eyebrow> : null}
               {props.heading ? <Heading level={2} size="lg">{props.heading}</Heading> : null}
               {props.intro ? <p style={{ margin: 'var(--uk-space-2) 0 0', color: 'var(--uk-color-text-muted)' }}>{props.intro}</p> : null}

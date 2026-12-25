@@ -68,7 +68,7 @@ export default function CategoryArches(p: Props) {
   const row = p.layout !== 'grid' && !own;
 
   return (
-    <section style={{ padding: own ? 'var(--uk-space-7) 0 var(--uk-section-sm)' : 'var(--uk-section-sm) 0', background: toneOf(p.tone), ...sectionColours(p) }}>
+    <section style={{ overflowWrap: 'anywhere', padding: own ? 'var(--uk-space-7) 0 var(--uk-section-sm)' : 'var(--uk-section-sm) 0', background: toneOf(p.tone), ...sectionColours(p) }}>
       <Container>
         {own && !p.heading && site?.page.title ? <h1 className="uk-visually-hidden">{site.page.title}</h1> : null}
         {p.eyebrow || p.heading || (p.link_label && !own) ? (

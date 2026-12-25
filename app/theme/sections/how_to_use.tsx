@@ -101,11 +101,11 @@ export default function HowToUse(p: Props) {
   );
 
   return (
-    <section style={{ padding: 'var(--uk-section-sm) 0', background: toneOf(p.tone), ...sectionColours(p) }}>
+    <section style={{ overflowWrap: 'anywhere', padding: 'var(--uk-section-sm) 0', background: toneOf(p.tone), ...sectionColours(p) }}>
       <Container>
         {image ? (
           <div className="uk-split" style={{ gridTemplateColumns: 'minmax(0, 0.8fr) minmax(0, 1.2fr)', gap: 'clamp(28px, 5vw, 80px)', alignItems: 'center' }}>
-            <div className="uk-media" style={{ aspectRatio: '4 / 5', maxWidth: 460, borderRadius: '999px 999px var(--uk-radius-image, 18px) var(--uk-radius-image, 18px)' }}>
+            <div className="uk-media" style={{ width: '100%', aspectRatio: '4 / 5', maxWidth: 460, justifySelf: 'center', borderRadius: '999px 999px var(--uk-radius-image, 18px) var(--uk-radius-image, 18px)' }}>
               <Image image={image} sizes="(max-width: 900px) 90vw, 460px" />
             </div>
             {body}

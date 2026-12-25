@@ -34,8 +34,9 @@ type Props = {
   layout?: string; shape?: string; spotlight_label?: string; tone?: string; background_colour?: string; text_colour?: string; accent_colour?: string;
 };
 
-// The spotlight card's stars (ui-kit CardRating) on the price's line, beside it
+// The photo fills the overlay layout's band; the spotlight card's stars (ui-kit CardRating) on the price's line, beside it
 export const styles = `
+& .sh-photo .uk-image { height: 100%; }
 & .uk-card-rating { display: inline-flex; gap: 4px; margin: 0; margin-inline-start: 8px; vertical-align: middle; font-size: 12px; line-height: inherit; color: inherit; }
 & .uk-card-rating .uk-stars svg { width: 12px; height: 12px; }
 `;
@@ -71,8 +72,8 @@ export default function SpotlightHero(p: Props) {
 
   if (p.layout === 'overlay' && image) {
     return (
-      <section style={{ position: 'relative', display: 'grid', alignItems: 'end', minHeight: 'clamp(520px, 82vh, 860px)', padding: 'var(--uk-space-8) 0', overflow: 'hidden', background: 'var(--uk-color-tile)', ...sectionColours(p) }}>
-        <div style={{ position: 'absolute', inset: 0 }}>
+      <section style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', alignItems: 'end', overflowWrap: 'anywhere', minHeight: 'clamp(520px, 82vh, 860px)', padding: 'var(--uk-space-8) 0', overflow: 'hidden', background: 'var(--uk-color-tile)', ...sectionColours(p) }}>
+        <div className="sh-photo" style={{ position: 'absolute', inset: 0 }}>
           <Image image={image} sizes="100vw" priority />
         </div>
         <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.5) 100%)' }} />
@@ -96,7 +97,7 @@ export default function SpotlightHero(p: Props) {
   }
 
   return (
-    <section style={{ padding: 'clamp(32px, 6vw, 88px) 0 clamp(40px, 7vw, 104px)', background: toneOf(p.tone), overflow: 'hidden', ...sectionColours(p) }}>
+    <section style={{ overflowWrap: 'anywhere', padding: 'clamp(32px, 6vw, 88px) 0 clamp(40px, 7vw, 104px)', background: toneOf(p.tone), overflow: 'hidden', ...sectionColours(p) }}>
       <Container>
         <div className="uk-split" style={{ gridTemplateColumns: 'minmax(0, 1.05fr) minmax(0, 0.95fr)', gap: 'clamp(32px, 6vw, 96px)', alignItems: 'center' }}>
           <div>

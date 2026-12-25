@@ -73,7 +73,7 @@ export default function BeforeAfter(p: Props) {
   const many = pairs.length > 1;
 
   return (
-    <section style={{ padding: 'var(--uk-section-sm) 0', background: toneOf(p.tone), ...sectionColours(p) }}>
+    <section style={{ overflowWrap: 'anywhere', padding: 'var(--uk-section-sm) 0', background: toneOf(p.tone), ...sectionColours(p) }}>
       <Container>
         {p.eyebrow || p.heading || p.text ? (
           <div style={{ maxWidth: 640, margin: '0 auto var(--uk-space-6)', textAlign: 'center' }}>

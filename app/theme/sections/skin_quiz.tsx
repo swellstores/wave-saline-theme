@@ -95,7 +95,7 @@ export default function SkinQuiz(p: Props) {
   );
 
   return (
-    <section id={anchor} style={{ padding: page ? 'var(--uk-space-7) 0 var(--uk-section-md)' : 'var(--uk-section-md) 0', background: page ? undefined : toneOf(p.tone), scrollMarginTop: 24, ...sectionColours(p) }}>
+    <section id={anchor} style={{ overflowWrap: 'anywhere', padding: page ? 'var(--uk-space-7) 0 var(--uk-section-md)' : 'var(--uk-section-md) 0', background: page ? undefined : toneOf(p.tone), scrollMarginTop: 24, ...sectionColours(p) }}>
       <Container>
         {page ? (
           <div style={{ maxWidth: 760, margin: '0 auto' }}>

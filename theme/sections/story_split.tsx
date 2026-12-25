@@ -38,7 +38,7 @@ export default function StorySplit(p: Props) {
   const radius = p.shape === 'rounded' ? 'var(--uk-radius-lg)' : '999px 999px var(--uk-radius-image, 18px) var(--uk-radius-image, 18px)';
 
   return (
-    <section style={{ padding: 'var(--uk-section-md) 0', background: toneOf(p.tone), ...sectionColours(p) }}>
+    <section style={{ overflowWrap: 'anywhere', padding: 'var(--uk-section-md) 0', background: toneOf(p.tone), ...sectionColours(p) }}>
       <Container>
         <div className="uk-split" style={{ gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gridAutoFlow: 'dense', gap: 'clamp(32px, 6vw, 96px)', alignItems: 'center' }}>
           <div className="uk-media" style={{ gridColumn: right ? '-2 / -1' : undefined, width: '100%', maxWidth: 500, justifySelf: 'center', aspectRatio: '4 / 5', borderRadius: radius }}>

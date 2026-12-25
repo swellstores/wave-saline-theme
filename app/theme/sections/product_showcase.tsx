@@ -84,7 +84,8 @@ const words = (s: string | undefined): string[] => (s ?? '').split(',').map((w) 
 export default function ProductShowcase(p: Props) {
   const { t, site } = p;
   const item = p.product && typeof p.product === 'object' ? p.product : null;
-  if (!item) return <>{p.blocks}</>; // no product: the merchant's text blocks alone
+  // no product: the merchant's own blocks alone, in the page's column
+  if (!item) return <section className="uk-if-blocks uk-section uk-section--sm"><Container><div className="uk-product-info">{p.blocks}</div></Container></section>;
   const own = site?.page.kind === 'product' && item.url === site.page.path;
   const hidden = words(p.hide_photos);
   const photos = (item.images ?? []).filter((im) => im && im.url && !hidden.some((w) => (im.alt ?? '').trim().toLowerCase().startsWith(w)));

@@ -98,7 +98,7 @@
       "props": {
         "eyebrow": "Refill and repeat",
         "heading": "Subscribe and save",
-        "intro": "Get your essentials on a schedule that suits you. Pause or cancel any time from your account.",
+        "intro": "Get your essentials on a schedule that suits you. Cancel any time from your account.",
         "link_label": "",
         "products": { "from": "all", "sort": "best_selling", "limit": 24 },
         "layout": "row",
