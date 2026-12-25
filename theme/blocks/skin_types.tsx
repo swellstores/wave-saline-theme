@@ -20,7 +20,7 @@ export default function SkinTypes({ t, section, attribute }: Props) {
   if (!skin || !skin.values.length) return null;
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
-      <span style={{ marginRight: 4, fontSize: 11.5, fontWeight: 700, letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--uk-color-text-muted)' }}>{t('ingredients.suits')}</span>
+      <span style={{ marginInlineEnd: 4, fontSize: 11.5, fontWeight: 700, letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--uk-color-text-muted)' }}>{t('ingredients.suits')}</span>
       {skin.values.map((v) => (
         <a
           key={v} href={`/products?filter_${encodeURIComponent(skin.id)}=${encodeURIComponent(v)}`}

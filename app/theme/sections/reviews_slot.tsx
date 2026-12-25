@@ -50,7 +50,7 @@ export default function ReviewsSlot(p: Props) {
     <section id={anchor} style={{ padding: 'var(--uk-section-sm) 0', background: toneOf(p.tone), scrollMarginTop: 24, ...sectionColours(p) }}>
       <Container>
         <div style={{ display: 'grid', gridTemplateColumns: widget && rating ? 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))' : 'minmax(0, 1fr)', gap: 'var(--uk-space-7)', alignItems: 'start' }}>
-          <div style={{ maxWidth: widget ? 320 : undefined, textAlign: widget ? 'left' : 'center' }}>
+          <div style={{ maxWidth: widget ? 320 : undefined, textAlign: widget ? 'start' : 'center' }}>
             <Heading level={2} size="lg">{p.heading || t('reviews.title')}</Heading>
             {rating ? (
               <div className="rs-summary" style={{ display: 'grid', justifyItems: widget ? 'start' : 'center', gap: 'var(--uk-space-2)', marginTop: 'var(--uk-space-4)' }}>

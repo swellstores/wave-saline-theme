@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import type { SectionContext, SiteInfo } from 'ui-kit';
 import { sectionProduct } from 'ui-kit';
 
@@ -17,7 +18,7 @@ export default function ProductBenefit({ site, section }: Props) {
   const attrOf = (names: string[]) => (item.attributes ?? []).find((a) => names.includes(a.name.trim().toLowerCase()) || names.includes(a.id.toLowerCase()));
   const benefit = words(typeof ts.benefit_attribute === 'string' ? ts.benefit_attribute : 'Benefit');
   const size = words(typeof ts.size_attribute === 'string' ? ts.size_attribute : 'Size');
-  const line = [attrOf(benefit)?.values.slice(0, 2).join(', '), attrOf(size)?.values[0]].filter(Boolean).join(' · ');
-  if (!line) return null;
-  return <p style={{ margin: '-6px 0 0', fontSize: 'var(--uk-text-md)', color: 'var(--uk-color-text-muted)' }}>{line}</p>;
+  const line = [attrOf(benefit)?.values.slice(0, 2).join(', '), attrOf(size)?.values[0]].filter(Boolean);
+  if (!line.length) return null;
+  return <p style={{ margin: '-6px 0 0', fontSize: 'var(--uk-text-md)', color: 'var(--uk-color-text-muted)' }}>{line.map((x, i) => <Fragment key={i}>{i ? ' · ' : null}<bdi>{x}</bdi></Fragment>)}</p>;
 }

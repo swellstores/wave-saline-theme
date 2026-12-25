@@ -47,7 +47,7 @@ function Photo({ image, label }: { image: ImageData; label: string }) {
     <div className="uk-media" style={{ aspectRatio: '4 / 5' }}>
       <Image image={image} alt={image.alt || label} sizes="(max-width: 900px) 50vw, 440px" />
       {label ? (
-        <span style={{ position: 'absolute', top: 10, left: 10, padding: '6px 11px', borderRadius: 999, background: 'var(--uk-color-surface)', color: 'var(--uk-color-ink)', fontSize: 11, fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', lineHeight: 1 }}>{label}</span>
+        <span style={{ position: 'absolute', top: 10, insetInlineStart: 10, padding: '6px 11px', borderRadius: 999, background: 'var(--uk-color-surface)', color: 'var(--uk-color-ink)', fontSize: 11, fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', lineHeight: 1 }}>{label}</span>
       ) : null}
     </div>
   );

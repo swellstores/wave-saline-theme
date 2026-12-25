@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { Fragment, useId } from 'react';
 import { Container, Eyebrow, FilterForm, Heading, Icon, Image, Pagination, Price, QuickAdd, SearchBox, SortSelect, Stars, SwatchDot, safeUrl, sectionColours } from 'ui-kit';
 import type { ProductData, ProductList, SiteInfo, Translate } from 'ui-kit';
 
@@ -120,7 +120,7 @@ function Card({ p, t, o, level, sizes, priority }: { p: ProductData; t: Translat
   const shades = shade ? shade.values.length : 0;
   // the shades' own swatches (Swell's option value colors or images), at most five; none: the count alone
   const dots = shade ? (shade.choices ?? []).filter((c) => c.swatch && (c.swatch.color || c.swatch.image)).slice(0, 5) : [];
-  const line = [attrOf(p, o.subtitle)?.values.slice(0, 2).join(', '), attrOf(p, o.size)?.values[0]].filter(Boolean).join(' · ');
+  const line = [attrOf(p, o.subtitle)?.values.slice(0, 2).join(', '), attrOf(p, o.size)?.values[0]].filter(Boolean);
   const plans = p.purchase?.subscription?.plans ?? [];
   const save = plans.reduce((m, pl) => Math.max(m, typeof pl.savings === 'number' ? pl.savings : 0), 0);
   const hint = !o.hint || !plans.length || sold ? '' : save ? t('shelf.subscribe_save', { percent: save }) : t('shelf.subscribe');
@@ -142,7 +142,7 @@ function Card({ p, t, o, level, sizes, priority }: { p: ProductData; t: Translat
         </div>
         <div style={{ display: 'grid', gap: 5, paddingTop: 14 }}>
           <CardName level={level} name={p.name} />
-          {line ? <p style={{ margin: 0, fontSize: 13, lineHeight: 1.4, color: 'var(--uk-color-text-muted)' }}>{line}</p> : null}
+          {line.length ? <p style={{ margin: 0, fontSize: 13, lineHeight: 1.4, color: 'var(--uk-color-text-muted)' }}>{line.map((x, i) => <Fragment key={i}>{i ? ' · ' : null}<bdi>{x}</bdi></Fragment>)}</p> : null}
           {rating ? (
             <p className="shelf-rating" style={{ display: 'flex', alignItems: 'center', gap: 6, margin: 0, fontSize: 12.5, color: 'var(--uk-color-text-muted)' }}>
               <Stars average={rating.average} size={13} />
@@ -198,7 +198,7 @@ function CardAction({ p, t, plans, sold, full }: { p: ProductData; t: Translate;
 function Feature({ p, t, o, level }: { p: ProductData; t: Translate; o: CardOptions; level: 2 | 3 }) {
   const sold = !!p.price && !p.available;
   const tags = (p.tags ?? []).filter((tag) => o.badges.includes(tag.trim().toLowerCase())).slice(0, 2);
-  const line = [attrOf(p, o.subtitle)?.values.slice(0, 2).join(', '), attrOf(p, o.size)?.values[0]].filter(Boolean).join(' · ');
+  const line = [attrOf(p, o.subtitle)?.values.slice(0, 2).join(', '), attrOf(p, o.size)?.values[0]].filter(Boolean);
   const plans = p.purchase?.subscription?.plans ?? [];
   const save = plans.reduce((m, pl) => Math.max(m, typeof pl.savings === 'number' ? pl.savings : 0), 0);
   const hint = !o.hint || !plans.length || sold ? '' : save ? t('shelf.subscribe_save', { percent: save }) : t('shelf.subscribe');
@@ -219,7 +219,7 @@ function Feature({ p, t, o, level }: { p: ProductData; t: Translate; o: CardOpti
         {level === 3
           ? <h3 style={{ margin: 0, fontFamily: 'var(--uk-font-heading)', fontWeight: 'var(--uk-font-heading-weight, 400)', fontSize: 'var(--uk-heading-md)', lineHeight: 1.05, color: 'var(--uk-color-heading)' }}><a href={p.url} style={{ color: 'inherit', textDecoration: 'none' }}>{p.name}</a></h3>
           : <h2 style={{ margin: 0, fontFamily: 'var(--uk-font-heading)', fontWeight: 'var(--uk-font-heading-weight, 400)', fontSize: 'var(--uk-heading-md)', lineHeight: 1.05, color: 'var(--uk-color-heading)' }}><a href={p.url} style={{ color: 'inherit', textDecoration: 'none' }}>{p.name}</a></h2>}
-        {line ? <p style={{ margin: 0, color: 'var(--uk-color-text-muted)' }}>{line}</p> : null}
+        {line.length ? <p style={{ margin: 0, color: 'var(--uk-color-text-muted)' }}>{line.map((x, i) => <Fragment key={i}>{i ? ' · ' : null}<bdi>{x}</bdi></Fragment>)}</p> : null}
         {rating ? (
           <p className="shelf-rating" style={{ display: 'flex', alignItems: 'center', gap: 6, margin: 0, fontSize: 'var(--uk-text-sm)', color: 'var(--uk-color-text-muted)' }}>
             <Stars average={rating.average} size={15} />
@@ -289,7 +289,7 @@ export default function ProductShelf(props: Props) {
   const base = safeUrl(filters[0]?.action);
   const nav = { clear: base && base.startsWith('/') ? back(base, anchor) : '', link: safeUrl(props.link_href) ? props.link_href : '' };
   const count = main && props.show_count !== 'hide' && list
-    ? (search && list.query ? t('search.results', { count: list.total, query: list.query }) : t('collection.count', { count: list.total }))
+    ? (search ? (list.query ? t('search.results', { count: list.total, query: list.query }) : '') : t('collection.count', { count: list.total }))
     : '';
   const sortLabels = {
     label: t('sort.label'), apply: t('common.apply'), featured: search ? t('search.sort_best_match') : t('sort.featured'), best_selling: t('sort.best_selling'),
@@ -299,7 +299,7 @@ export default function ProductShelf(props: Props) {
   // with no query yet says nothing)
   const empty = chosen.length ? t('filter.empty') : search ? (list?.query ? t('search.empty') : '') : t('collection.empty');
   const showFilters = main && props.show_filters !== 'hide' && filters.length > 0;
-  const showSort = main && props.show_sort !== 'hide';
+  const showSort = main && props.show_sort !== 'hide' && (list.items.length > 0 || !search);
 
   return (
     <section id={anchor} style={{ padding: main ? 'var(--uk-space-5) 0 var(--uk-section-sm)' : 'var(--uk-section-sm) 0', background: toneOf(props.tone), ...sectionColours(props) }}>
@@ -374,7 +374,7 @@ export default function ProductShelf(props: Props) {
               </li>
             ))}
             {nav.clear && chosen.length > 1 ? (
-              <li><a className="uk-link" href={nav.clear} rel="nofollow" style={{ marginLeft: 6 }}>{t('shelf.clear')}</a></li>
+              <li><a className="uk-link" href={nav.clear} rel="nofollow" style={{ marginInlineStart: 6 }}>{t('shelf.clear')}</a></li>
             ) : null}
           </ul>
         ) : null}

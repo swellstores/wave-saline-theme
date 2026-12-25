@@ -67,7 +67,7 @@ function entriesOf(page: PageData | null | undefined): Entry[] {
   return out;
 }
 function RowLabel({ text }: { text: string }) {
-  return <span style={{ marginRight: 4, fontSize: 11.5, fontWeight: 700, letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--uk-color-text-muted)' }}>{text}</span>;
+  return <span style={{ marginInlineEnd: 4, fontSize: 11.5, fontWeight: 700, letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--uk-color-text-muted)' }}>{text}</span>;
 }
 const clip = (s: string, n: number) => (s.length <= n ? s : `${s.slice(0, s.lastIndexOf(' ', n) > n * 0.6 ? s.lastIndexOf(' ', n) : n).trim()}…`);
 

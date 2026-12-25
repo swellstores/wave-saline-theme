@@ -36,7 +36,7 @@ type Props = {
 
 // The spotlight card's stars (ui-kit CardRating) on the price's line, beside it
 export const styles = `
-& .uk-card-rating { display: inline-flex; gap: 4px; margin: 0 0 0 8px; vertical-align: middle; font-size: 12px; line-height: inherit; color: inherit; }
+& .uk-card-rating { display: inline-flex; gap: 4px; margin: 0; margin-inline-start: 8px; vertical-align: middle; font-size: 12px; line-height: inherit; color: inherit; }
 & .uk-card-rating .uk-stars svg { width: 12px; height: 12px; }
 `;
 
@@ -110,8 +110,8 @@ export default function SpotlightHero(p: Props) {
               </div>
             ) : null}
           </div>
-          <div style={{ position: 'relative', width: '100%', maxWidth: 520, justifySelf: 'center', padding: '14px 0 0 14px' }}>
-            <span aria-hidden="true" style={{ position: 'absolute', top: 0, left: 0, right: 14, bottom: 14, border: '1px solid var(--uk-color-line-strong)', borderRadius: arch ? '999px 999px var(--uk-radius-image, 18px) var(--uk-radius-image, 18px)' : 'var(--uk-radius-lg)' }} />
+          <div style={{ position: 'relative', width: '100%', maxWidth: 520, justifySelf: 'center', paddingBlock: '14px 0', paddingInline: '14px 0' }}>
+            <span aria-hidden="true" style={{ position: 'absolute', insetBlock: '0 14px', insetInline: '0 14px', border: '1px solid var(--uk-color-line-strong)', borderRadius: arch ? '999px 999px var(--uk-radius-image, 18px) var(--uk-radius-image, 18px)' : 'var(--uk-radius-lg)' }} />
             <div className="uk-media" style={{ position: 'relative', aspectRatio: '4 / 5', borderRadius: arch ? '999px 999px var(--uk-radius-image, 18px) var(--uk-radius-image, 18px)' : 'var(--uk-radius-lg)' }}>
               {image ? <Image image={image} sizes="(max-width: 900px) 92vw, 520px" priority /> : <Icon name="sparkle" size={48} />}
               {card}

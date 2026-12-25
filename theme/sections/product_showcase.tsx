@@ -61,8 +61,13 @@ export const schema = {
 // The benefit line and the stars join the heading (ProductInfo heading): the benefit right under the name, the stars a
 // little lower, as before blocks. The stars: filled ones in the highlight color, the rest (and a half star's other half)
 // solid in the strong line color.
+// Both columns stay in view (below a sticky header: ui-kit's --uk-header-sticky) only side by side: in one column (up to
+// 900 px, ui-kit's .uk-split) they scroll with the page, never over each other (2026-12-24: on a phone the name and price
+// slid over the photo).
 export const styles = `
-& a[data-site-photo]:hover { box-shadow: inset 0 0 0 2px var(--uk-color-line-strong); }
+@media (min-width: 901px) { & .ps-photos, & .uk-split > .uk-product-info { position: sticky; top: calc(var(--uk-header-sticky, 0px) + 24px); } }
+& a[data-site-photo]:hover::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 2px var(--uk-color-line-strong); }
+& a[data-site-photo][aria-current="true"]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 2px var(--uk-color-ink), inset 0 0 0 4px var(--uk-color-bg); }
 & .uk-disclosure > summary:hover { color: var(--uk-color-accent); }
 & [data-block-type="product_title"] .uk-heading { font-size: var(--uk-heading-lg); margin-bottom: 0; }
 & .uk-product-head > [data-block-type="review_stars"]:not(:empty):not(:first-child) { display: grid; margin-top: var(--uk-space-3); }
@@ -90,9 +95,9 @@ export default function ProductShowcase(p: Props) {
     <section style={{ padding: 'var(--uk-space-5) 0 var(--uk-space-8)' }}>
       <Container>
         <div className="uk-split" style={{ gridTemplateColumns: 'minmax(0, 1.1fr) minmax(0, 0.9fr)', gap: 'clamp(28px, 5vw, 80px)', alignItems: 'start' }}>
-          {/* both columns stick (below a sticky header: ui-kit's --uk-header-sticky), so the shorter one (usually the
-              gallery) stays in view while the other scrolls */}
-          <div style={{ position: 'sticky', top: 'calc(var(--uk-header-sticky, 0px) + 24px)' }}>
+          {/* side by side, both columns stick (styles above), so the shorter one (usually the gallery) stays in view while
+              the other scrolls */}
+          <div className="ps-photos">
             <div className="uk-media" style={{ aspectRatio: '4 / 5', borderRadius: 'var(--uk-radius-image, var(--uk-radius-lg))' }}>
               {main ? <Image image={main} sizes="(max-width: 900px) calc(100vw - 40px), 640px" priority variantImage /> : <Icon name="droplet" size={64} />}
             </div>
@@ -100,7 +105,7 @@ export default function ProductShowcase(p: Props) {
               <ul aria-label={t('details.photos') || undefined} style={{ display: 'flex', flexWrap: 'wrap', gap: 10, margin: '12px 0 0', padding: 0, listStyle: 'none' }}>
                 {photos.map((ph, i) => (
                   <li key={ph.url} style={{ width: 'clamp(56px, 14%, 84px)' }}>
-                    <a href={ph.url} data-site-photo="" aria-current={ph.url === main?.url ? 'true' : undefined} className="uk-media" style={{ aspectRatio: '4 / 5', borderRadius: 'var(--uk-radius-sm)', boxShadow: ph.url === main?.url ? 'inset 0 0 0 2px var(--uk-color-ink)' : undefined }}>
+                    <a href={ph.url} data-site-photo="" aria-current={ph.url === main?.url ? 'true' : undefined} className="uk-media" style={{ aspectRatio: '4 / 5', borderRadius: 'var(--uk-radius-sm)' }}>
                       <Image image={ph} alt={ph.alt && ph.alt !== item.name ? ph.alt : t('product.photo', { number: i + 1 })} sizes="96px" />
                     </a>
                   </li>
@@ -111,7 +116,6 @@ export default function ProductShowcase(p: Props) {
 
           <ProductInfo
             product={item} primary={own} locale={site?.locale} pricesHidden={pricesHidden} blocks={p.blocks} heading={['product_benefit', 'review_stars']}
-            style={{ position: 'sticky', top: 'calc(var(--uk-header-sticky, 0px) + 24px)' }}
           />
         </div>
       </Container>

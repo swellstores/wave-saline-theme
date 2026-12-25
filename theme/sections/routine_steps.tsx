@@ -90,7 +90,8 @@ function totalOf(steps: Step[], locale: string | undefined): string {
   if (!prices.length || prices.some((m) => !m) || new Set(prices.map((m) => m!.currency)).size !== 1) return '';
   const sum = prices.reduce((n, m) => n + m!.amount, 0);
   try {
-    return new Intl.NumberFormat(locale || 'en-US', { style: 'currency', currency: prices[0]!.currency }).format(sum);
+    // the mark after an Arabic price keeps its "US$" together, as the store's own prices do
+    return new Intl.NumberFormat(locale || 'en-US', { style: 'currency', currency: prices[0]!.currency }).format(sum).replace(/([\u200f\u0660-\u0669].*[A-Z]\p{Sc})$/u, '$1\u200e');
   } catch {
     return '';
   }
@@ -183,7 +184,7 @@ export default function RoutineSteps(p: Props) {
     <section style={{ padding: 'var(--uk-section-md) 0', background: toneOf(p.tone), ...sectionColours(p) }}>
       <Container>
         {p.eyebrow || p.heading || p.intro ? (
-          <div style={{ maxWidth: 640, margin: two ? '0 auto var(--uk-space-7)' : '0 0 var(--uk-space-6)', textAlign: two ? 'center' : 'left' }}>
+          <div style={{ maxWidth: 640, margin: two ? '0 auto var(--uk-space-7)' : '0 0 var(--uk-space-6)', textAlign: two ? 'center' : 'start' }}>
             {p.eyebrow ? <Eyebrow>{p.eyebrow}</Eyebrow> : null}
             {p.heading ? <Heading level={2} size="lg">{p.heading}</Heading> : null}
             {p.intro ? <p style={{ margin: 'var(--uk-space-2) 0 0', color: 'var(--uk-color-text-muted)' }}>{p.intro}</p> : null}
